@@ -1,0 +1,2 @@
+-registering texture files
+-emissive textures
