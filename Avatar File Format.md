@@ -6,9 +6,9 @@ A Figura Avatar consists of a named <img src="./assets/png/file_folder.png" heig
 
 An <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file is just a [renamed text file](./File%20Extensions.md) which contains [Avatar Metadata](./Avatar%20Metadata.md) in the form of a json object, but it can be empty. It's presence tells figura that this folder is an Avatar. 
 
---TODO mention .folders
-
 Additional files go either in the same folder as the <img src="./assets/png/file_json.png" height="15em"> `avatar.json`, or within a <img src="./assets/png/file_folder.png" height="15em"> subfolder.
 - All files with the extension <img src="./assets/png/file_lua.png" height="15em"> `.lua` will be treated as script files and executed when your avatar is loaded.
 - All files with the extension <img src="./assets/png/file_bbmodel.png" height="15em"> `.bbmodel` will be treated as model files. The minimum BlockBench version supported is `4.0`.
 - All files with the extension <img src="./assets/png/file_ogg.png" height="15em"> `.ogg` will be treated as sound files. They must be in Vorbis codec.
+
+<img src="./assets/png/file_folder.png" height="15em"> Subfolders that begin with a period (`.`) are ignored by figura when loading an avatar. For example, `.vscode`. Files that are not loaded by figura are not accessible at all, so don't bother trying to get around the 100kb limit with this.
