@@ -3,7 +3,7 @@
 ## Json Basics
 The format that metadata is stored is JSON. More specifically, a JSON object. It behaves very similar to a Lua table, it just uses different syntax. However, JSON has a very strict syntax and any errors will cause the avatar to fail to load.
 
-JSON objects operate on key value pairs. Keys are seperated by their values using colons (`:`), and entries are seperated with commas (`,`). Unlike Lua tables, keys must be strings.
+JSON objects operate on key value pairs. Keys are seperated from their values using colons (`:`), and entries are seperated with commas (`,`). Unlike Lua tables, keys must be strings.
 ```json
 {
   "key":"value",
@@ -14,8 +14,8 @@ JSON objects operate on key value pairs. Keys are seperated by their values usin
   "arrayWooo":[1,2,"stringlol",{},"42"]
 }
 ```
-## MetaData Fields
-Figura looks for specific indexes in this JSON object and does things based on the value.
+## Metadata Fields
+Figura looks for specific keys in this JSON object and does things based on the value.
 
 ### `"name"` : String
 The value of this key determines the name of the avatar. This name is showed on the avatar information sidebar on the right of the Wardrobe, but also determines the name used to find the avatar on the left of the Wardrobe.<br>
