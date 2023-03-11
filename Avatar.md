@@ -1,0 +1,12 @@
+Avatars are stored in `<minecraftDirectory>/figura/avatars`. You can get to this folder quickly via the <img src="./assets/png/figura_folder.png" height="15em"> button in the Figura Menu.<br>
+A Figura Avatar consists of a named <img src="./assets/png/file_folder.png" height="15em"> folder containing an <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file. That is everything needed for an avatar to appear in wardrobe.<br>
+\- <img src="./assets/png/file_folder.png" height="15em"> `avatars`<br>
+\-- <img src="./assets/png/file_folder.png" height="15em"> `<AvatarName>`<br>
+\--- <img src="./assets/png/file_json.png" height="15em"> `avatar.json`<br>
+
+An <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file is just a renamed text file which contains Avatar Metadata in the form of a json object, but it can be empty. It's presence tells figura that this folder is an Avatar.
+
+Additional files go either in the same folder as the <img src="./assets/png/file_json.png" height="15em"> `avatar.json`, or within a <img src="./assets/png/file_folder.png" height="15em"> subfolder.
+- All files with the extension <img src="./assets/png/file_lua.png" height="15em"> `.lua` will be treated as script files and executed when your avatar is loaded.
+- All files with the extension <img src="./assets/png/file_bbmodel.png" height="15em"> `.bbmodel` will be treated as model files. The minimum BlockBench version supported is `4.0`.
+- All files with the extension <img src="./assets/png/file_ogg.png" height="15em"> `.ogg` will be treated as sound files. They must be in Vorbis codec.
