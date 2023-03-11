@@ -1,0 +1,3 @@
+## This wiki was made by a member of the comunity with the intent for it to become official.
+### If you have the time, please message me (KitCat#0962) on discord if there are any issues/inconviniences with the wiki. Or if there are no issues, sending a positive review through dms keeps me motivated!<br>
+(discord recently added `@silent` as a modifier to direct messages. It still appears as a `1`, but doesnt send a push notification or make a ping sound. If you are scared of disturbing me, use `@silent` at the beginning of your message.)
