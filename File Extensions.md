@@ -1,7 +1,7 @@
 File Extensions are a way for the operating system to guess what a file contains and what program to open the file with when the user double clicks the file.<br>
 `.json` and `.lua` files are just `.txt` files with a different extension. They all contain raw text. 
 
-## Enabling File Extensions
+# Enabling File Extensions
 For Windows users, the operating system hides these file extensions by default. Look at the images below for how to enable file extensions. If you are on Mac or Linux, you already have file extensions enabled by default.
 
 <table>
@@ -15,7 +15,7 @@ For Windows users, the operating system hides these file extensions by default. 
   </tr>
 </table>
 
-## Creating a New Text File
+# Creating a New Text File
 For some reason not everyone knows how to create a new text file, so this is here.<br>If you already know how to create a new empty file, skip this part.
 <table>
   <tr>
