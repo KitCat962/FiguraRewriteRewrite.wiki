@@ -1,4 +1,4 @@
-A table is a lua value that can store values in specific keys. The act of getting a value from a table using a key is called "indexing".
+A table is a Lua value that can store values in specific keys. The act of getting a value from a table using a key is called "indexing".
 
 # Initialize Table
 A table can be created using curly brackets.
@@ -49,7 +49,7 @@ local a={
 }
 ```
 
-If you do not specify an index, the provided values will automatically be assigned a numeric index, starting at `1`. This is how arrays are handled in lua, just a table that acts as an array. A table array if you will. Unlike other languages, lua arrays begin indexing at `1` and functions that take in an array expect the first element at `1`.
+If you do not specify an index, the provided values will automatically be assigned a numeric index, starting at `1`. This is how arrays are handled in lua, just a table that acts as an array. A table array if you will. Unlike other languages, Lua arrays begin indexing at `1` and functions that take in an array expect the first element at `1`.
 ```lua
 local array={
   42,         --[1] = 42,
