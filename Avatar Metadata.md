@@ -279,7 +279,7 @@ Overrides the visibility defined in BlockBench. Useful to be able to hide ModelP
 }
 ```
 
-## Final Example `avatar.json`
+# Final Example `avatar.json`
 ```json
 {
   "name":"Katt",
