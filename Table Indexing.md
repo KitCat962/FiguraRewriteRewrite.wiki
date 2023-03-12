@@ -65,7 +65,7 @@ local array2={42,36,1024,1,"string",v,t}
 ```
 
 # Object Oriented Method Indexing
-There is one more way to index a table. Many of the functions in figura take in the object that called said function as the first parameter. This is because every object of the same type has the exact same functions. This is done via `table:key()`.<br>
+There is one more way to index a table. Many of the functions in Figura take in the object that called said function as the first parameter. This is because every object of the same type has the exact same functions. This is done via `table:key()`.<br>
 ```lua
 local posA=player:getPos()
 
