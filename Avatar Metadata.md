@@ -121,7 +121,7 @@ Consider the following avatar:<br>
 \-- <img src="./assets/png/file_texture.png" height="15em"> `skin.png`<br>
 \-- <img src="./assets/png/file_bbmodel.png" height="15em"> `skull.bbmodel`<br>
 
-If we want the looping animation `"idle"` in the bbmodel <img src="./assets/png/file_bbmodel.png" height="15em"> `player.bbmodel`, we would include the string `"player.idle"` in the `"autoAnims"` array.<br>
+If we want the animation `"idle"` in the bbmodel <img src="./assets/png/file_bbmodel.png" height="15em"> `player.bbmodel`, we would include the string `"player.idle"` in the `"autoAnims"` array.<br>
 Folder seperation is done with period (`.`) instead of slash (`/`).<br>
 If we want the animation `"spin"` in the model <img src="./assets/png/file_bbmodel.png" height="15em"> `halo.bbmodel`, we would include the string `"accessories.halo.spin"` in the `"autoAnims"` array.<br>
 This is not table indexing like how you would [index the `animations` table](./Animation%20Indexing.md) to get an Animation. It is just string concatenation.<br>
@@ -169,7 +169,7 @@ Hypothetically, the armor of this avatar is being handled by <img src="./assets/
 }
 ```
 
-## `"customizations"` : {ModelPart : {Customization : String}}
+## `"customizations"` : {"ModelPart" : {"Customization" : "String"}}
 Does that Type identifier make any sense? Not really, but thats what the `"customizations"` property is.<br>
 `"customizations"` allows for modifications to ModelParts that cant be done in BlockBench. You can still do this stuff via script, but the intent is for an avatar that does not have a script to still have access to some functionality.<br>
 `"customizations"` itself is a JSON object. The keys of that object are references to ModelParts, with the values being another JSON object. *That* object contains key value pairs that operate on the referenced Modelpart.<br>
@@ -186,22 +186,12 @@ To target the <img src="./assets/png/bb_group.png" height="15em"> `Head`, the co
 To target the <img src="./assets/png/file_bbmodel.png" height="15em"> `ribbon`, the correct key to use would be `"accessories.ribbon"`.<br>
 ```json
 {
-  "name":"Katt",
-  "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
-  "color":"fran",
-  "autoScripts":["script"],
-  "autoAnims":["player.idle","accessories.halo.spin"],
-  "ignoredTextures":["player.diamond_layer_1","player.diamond_layer_2"],
   "customizations":{
     "player.Head":{
-      "secondaryRenderType":"GLINT",
-      "parentType":"Body"
+
     },
     "accessories.ribbon":{
-      "primaryRenderType":"END_PORTAL",
-      "moveTo":"player.Head",
-      "visible":true
+
     }
   }
 }
@@ -271,10 +261,34 @@ Forces the ModelPart reference given to be a child of this ModelPart. This is us
 }
 ```
 
-### `"visible"` : String
+### `"visible"` : Boolean
 Overrides the visibility defined in BlockBench. Useful to be able to hide ModelParts in BlockBench to edit the model more easily, without it affecting the final result of the Avatar.
 ```json
 {
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT",
+      "parentType":"Body"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL",
+      "moveTo":"player.Head",
+      "visible":true
+    }
+  }
+}
+```
+
+## Final Example `avatar.json`
+```json
+{
+  "name":"Katt",
+  "authors":["@KitCat962","KitCat#0962", "Katakana962"],
+  "version":"0.1.0-rc13",
+  "color":"fran",
+  "autoScripts":["script"],
+  "autoAnims":["player.idle","accessories.halo.spin"],
+  "ignoredTextures":["player.diamond_layer_1","player.diamond_layer_2"],
   "customizations":{
     "player.Head":{
       "secondaryRenderType":"GLINT",
