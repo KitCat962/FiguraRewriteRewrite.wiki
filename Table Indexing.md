@@ -1,4 +1,4 @@
-A table is a lua value that can store values in specific keys. This is called "indexing"
+A table is a lua value that can store values in specific keys. The act of getting a value from a table using a key is called "indexing".
 
 # Initialize Table
 A table can be created using curly brackets.
