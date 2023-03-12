@@ -15,7 +15,7 @@ JSON objects operate on key value pairs. Keys are separated from their values us
 }
 ```
 # Metadata Fields
-Figura looks for specific keys in this JSON object and does things based on the value. Rememeber that all of these keys are optional. You only need to define the ones you care about.
+Figura looks for specific keys in this JSON object and does things based on the value. Remember that all of these keys are optional. You only need to define the ones you care about.
 
 ## `"name"` : String
 The value of this key determines the name of the avatar. This name is showed on the avatar information sidebar on the right of the Wardrobe, but also determines the name used to find the avatar on the left of the Wardrobe.<br>
@@ -70,7 +70,7 @@ This key defines the color of the <img src="./assets/png/badge_mark.png" height=
 A key that Figura looks for, but is not used as of 0.1.0-rc13. 
 
 ## `"autoScripts"` : String[]
-By default, every single <img src="./assets/png/file_lua.png" height="15em"> script file in the avatar will execute in an undefined order. The `require` function can be used to control when a script is first executed, but some may prefer to define the script order in the metadata. This key is an array of strings that define which scripts run and in which order. Scripts not defined here will not run by default on avatar init, but can still be ran via `require`. A script is specified via it's file name without the `.lua` extension. If a script is in a subfolder, that folder must also be defined, with the folder seperator being a period (`.`).<br>
+By default, every single <img src="./assets/png/file_lua.png" height="15em"> script file in the avatar will execute in an undefined order. The `require` function can be used to control when a script is first executed, but some may prefer to define the script order in the metadata. This key is an array of strings that define which scripts run and in which order. Scripts not defined here will not run by default on avatar init, but can still be ran via `require`. A script is specified via it's file name without the `.lua` extension. If a script is in a subfolder, that folder must also be defined, with the folder separator being a period (`.`).<br>
 Consider the following avatar:<br>
 \- <img src="./assets/png/file_folder.png" height="15em"> `KattExampleAvatar`<br>
 \-- <img src="./assets/png/file_folder.png" height="15em"> `accessories`<br>
@@ -91,7 +91,7 @@ To make only `RainbowNameplate.lua` run on avatar init, the `autoScripts` would 
 ```json
 "autoScripts":["libs.RainbowNameplate"]
 ```
-For our example metadata file, we will state that only <img src="./assets/png/file_lua.png" height="15em"> `script.lua` will run by default, and the script itself will call `require` on the library scripts which will "import" them into itself. You may be thinking "whats the point of `"autoScripts"` if `require` is objectively better at controlling script load order?", To which my response would be "I don't know". But if you give an empty array, then no script will run which can be useful for debuging.
+For our example metadata file, we will state that only <img src="./assets/png/file_lua.png" height="15em"> `script.lua` will run by default, and the script itself will call `require` on the library scripts which will "import" them into itself. You may be thinking "whats the point of `"autoScripts"` if `require` is objectively better at controlling script load order?", To which my response would be "I don't know". But if you give an empty array, then no script will run which can be useful for debugging.
 ```json
 {
   "name":"Katt",
@@ -125,7 +125,7 @@ If we want the animation `"idle"` in the bbmodel <img src="./assets/png/file_bbm
 Folder seperation is done with a period (`.`) instead of slash (`/`).<br>
 If we want the animation `"spin"` in the model <img src="./assets/png/file_bbmodel.png" height="15em"> `halo.bbmodel`, we would include the string `"accessories.halo.spin"` in the `"autoAnims"` array.<br>
 This is not table indexing like how you would [index the `animations` table](./Animation%20Indexing.md) to get an Animation. It is just string concatenation.<br>
-`autoAnims` has a very niche use case as 99% of the time you have animations that you only want playing sometimes or want to play on a trigger. The only real use case is for a constantly playing looping animation that you dont want to waste ~8 instructions on play at the beginning of a script, or perhaps you have an avatar that does not have any script files and you want to keep it that way.
+`autoAnims` has a very niche use case as 99% of the time you have animations that you only want playing sometimes or want to play on a trigger. The only real use case is for a constantly playing looping animation that you don't want to waste ~8 instructions on play at the beginning of a script, or perhaps you have an avatar that does not have any script files and you want to keep it that way.
 ```json
 {
   "name":"Katt",
@@ -172,7 +172,7 @@ Hypothetically, the armor of this avatar is being handled by <img src="./assets/
 ## `"customizations"` : {"ModelPart" : {"Customization" : "String"}}
 Does that Type identifier make any sense? Not really, but thats what the `"customizations"` property is.<br>
 `"customizations"` allows for modifications to ModelParts that cant be done in BlockBench. You can still do this stuff via script, but the intent is for an avatar that does not have a script to still have access to some functionality.<br>
-`"customizations"` itself is a JSON object. The keys of that object are references to ModelParts, with the values being another JSON object. *That* object contains key value pairs that operate on the referenced Modelpart.<br>
+`"customizations"` itself is a JSON object. The keys of that object are references to ModelParts, with the values being another JSON object. *That* object contains key value pairs that operate on the referenced ModelPart.<br>
 Consider the following avatar:<br>
 \- <img src="./assets/png/file_folder.png" height="15em"> `KattExampleAvatar`<br>
 \-- <img src="./assets/png/file_folder.png" height="15em"> `accessories`<br>
@@ -196,7 +196,7 @@ To target the <img src="./assets/png/file_bbmodel.png" height="15em"> `ribbon`, 
   }
 }
 ```
-Now for the keys that work inside these subobjects.
+Now for the keys that work inside these sub-objects.
 
 ### `"primaryRenderType"` : String
 Sets the RenderType to use for the Primary/Default texture. The default primaryRenderType is `"TRANSLUCENT"`.
@@ -245,7 +245,7 @@ Keywords in BlockBench set the ParentType of the ModelPart. This key overrides t
 ```
 
 ### `"moveTo"` : String
-Forces the ModelPart reference given to be a child of this ModelPart. This is useful if you like to organize your avatar into seperate bbmodels. You can use this to stitch them together.
+Forces the ModelPart reference given to be a child of this ModelPart. This is useful if you like to organize your avatar into separate bbmodels. You can use this to stitch them together.
 ```json
 {
   "customizations":{

@@ -34,7 +34,7 @@ t.underscores_are_allowed=true
 ```
 
 # Initialize Table with Values
-You can assign values to keys when the table is initialized. Each key-value pair must be seperated by a comma (`,`)<br>
+You can assign values to keys when the table is initialized. Each key-value pair must be separated by a comma (`,`)<br>
 ```lua
 local a={
   [false]=1,
@@ -44,7 +44,7 @@ local a={
     ["b"]=2
   },
 
-  --string shorthand rules still apply. This is equivilent to `["life"]=42,`
+  --string shorthand rules still apply. This is equivalent to `["life"]=42,`
   life=42,
 }
 ```
