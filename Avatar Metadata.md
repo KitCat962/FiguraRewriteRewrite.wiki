@@ -15,7 +15,7 @@ JSON objects operate on key value pairs. Keys are seperated from their values us
 }
 ```
 # Metadata Fields
-Figura looks for specific keys in this JSON object and does things based on the value.
+Figura looks for specific keys in this JSON object and does things based on the value. Rememeber that all of these keys are optional. You only need to define the ones you care about.
 
 ## `"name"` : String
 The value of this key determines the name of the avatar. This name is showed on the avatar information sidebar on the right of the Wardrobe, but also determines the name used to find the avatar on the left of the Wardrobe.<br>
@@ -91,7 +91,7 @@ To make only `RainbowNameplate.lua` run on avatar init, the `autoScripts` would 
 ```json
 "autoScripts":["libs.RainbowNameplate"]
 ```
-For our example metadata file, we will state that only <img src="./assets/png/file_lua.png" height="15em"> `script.lua` will run by default, and the script itself will call `require` on the library scripts which will "import" them into itself. You may be thinking "whats the point of `"autoScripts"` if `require` is objectivly better at controlling script load order?", To which my response would be I don't know. But if you give an empty array, then no scripts will run which can be useful for debuging scripts.
+For our example metadata file, we will state that only <img src="./assets/png/file_lua.png" height="15em"> `script.lua` will run by default, and the script itself will call `require` on the library scripts which will "import" them into itself. You may be thinking "whats the point of `"autoScripts"` if `require` is objectivly better at controlling script load order?", To which my response would be "I don't know". But if you give an empty array, then no script will run which can be useful for debuging.
 ```json
 {
   "name":"Katt",
@@ -122,7 +122,7 @@ Consider the following avatar:<br>
 \-- <img src="./assets/png/file_bbmodel.png" height="15em"> `skull.bbmodel`<br>
 
 If we want the animation `"idle"` in the bbmodel <img src="./assets/png/file_bbmodel.png" height="15em"> `player.bbmodel`, we would include the string `"player.idle"` in the `"autoAnims"` array.<br>
-Folder seperation is done with period (`.`) instead of slash (`/`).<br>
+Folder seperation is done with a period (`.`) instead of slash (`/`).<br>
 If we want the animation `"spin"` in the model <img src="./assets/png/file_bbmodel.png" height="15em"> `halo.bbmodel`, we would include the string `"accessories.halo.spin"` in the `"autoAnims"` array.<br>
 This is not table indexing like how you would [index the `animations` table](./Animation%20Indexing.md) to get an Animation. It is just string concatenation.<br>
 `autoAnims` has a very niche use case as 99% of the time you have animations that you only want playing sometimes or want to play on a trigger. The only real use case is for a constantly playing looping animation that you dont want to waste ~8 instructions on play at the beginning of a script, or perhaps you have an avatar that does not have any script files and you want to keep it that way.
@@ -138,7 +138,7 @@ This is not table indexing like how you would [index the `animations` table](./A
 ```
 
 ## `"ignoredTextures"` : String[]
-This key defines which textures should be ignored when loading the avatar. This is useful for when you have a cube that gets its texture set via code, but since all cubes must have a blockbench texture for figura to even load it, you will either have to waste space with a dummy texture or use another texture in the model that probably wont look good on the cube. This key allows you to have that dummy texture so that it looks good in blockbench, without having to waste precious bytes on having that texture loaded with the avatar.<br>
+This key defines which textures should be ignored when loading the avatar. This is useful for when you have a cube that gets its texture set via code, but since all cubes must have a blockbench texture for figura to even load the cube, you will either have to waste space with a dummy texture or use another texture in the model, which probably won't look good on the cube. This key allows you to have that dummy texture in blockbench without having to waste precious bytes on having that texture loaded with the avatar.<br>
 Referencing a texture is exactly the same format as getting a Texture object with the `textures` global. Check out the page documenting [how to get a Texture reference](./Textures.md)<br>
 Consider this avatar:<br>
 \- <img src="./assets/png/file_folder.png" height="15em"> `KattExampleAvatar`<br>
@@ -199,7 +199,7 @@ To target the <img src="./assets/png/file_bbmodel.png" height="15em"> `ribbon`, 
 Now for the keys that work inside these subobjects.
 
 ### `"primaryRenderType"` : String
-Sets the RenderType to use for the Primary texture. The default primaryRenderType is `"TRANSLUCENT"`.
+Sets the RenderType to use for the Primary/Default texture. The default primaryRenderType is `"TRANSLUCENT"`.
 ```json
 {
   "customizations":{
