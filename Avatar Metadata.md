@@ -1,7 +1,7 @@
 <img src="./assets/png/file_json.png" height="15em"> `avatar.json` is the file that contains Avatar Metadata. It tells Figura specific information about the avatar.
 
 # Json Basics
-The format that metadata is stored is JSON. More specifically, a JSON object. It behaves very similar to a Lua table, it just uses different syntax. However, JSON has a very strict syntax and any errors will cause the avatar to fail to load.
+The format that metadata is stored in is JSON. More specifically, a JSON object. It behaves very similar to a Lua table, it just uses different syntax. However, JSON has a very strict syntax and any errors will cause the avatar to fail to load.
 
 JSON objects operate on key value pairs. Keys are seperated from their values using colons (`:`), and entries are seperated with commas (`,`). Unlike Lua tables, keys must be strings.
 ```json
