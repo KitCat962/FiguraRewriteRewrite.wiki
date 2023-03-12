@@ -168,3 +168,123 @@ Hypothetically, the armor of this avatar is being handled by <img src="./assets/
   "ignoredTextures":["player.diamond_layer_1","player.diamond_layer_2"]
 }
 ```
+
+## `"customizations"` : {ModelPart : {Customization : String}}
+Does that Type identifier make any sense? Not really, but thats what the `"customizations"` property is.<br>
+`"customizations"` allows for modifications to ModelParts that cant be done in BlockBench. You can still do this stuff via script, but the intent is for an avatar that does not have a script to still have access to some functionality.<br>
+`"customizations"` itself is a JSON object. The keys of that object are references to ModelParts, with the values being another JSON object. *That* object contains key value pairs that operate on the referenced Modelpart.<br>
+Consider the following avatar:<br>
+\- <img src="./assets/png/file_folder.png" height="15em"> `KattExampleAvatar`<br>
+\-- <img src="./assets/png/file_folder.png" height="15em"> `accessories`<br>
+\--- <img src="./assets/png/file_bbmodel.png" height="15em"> `ribbon.bbmodel`<br>
+\---- <img src="./assets/png/bb_cube.png" height="15em"> `cube`<br>
+\-- <img src="./assets/png/file_json.png" height="15em"> `avatar.json`<br>
+\-- <img src="./assets/png/file_bbmodel.png" height="15em"> `player.bbmodel`<br>
+\--- <img src="./assets/png/bb_group.png" height="15em"> `Head`<br>
+\---- <img src="./assets/png/bb_cube.png" height="15em"> `Head`<br>
+To target the <img src="./assets/png/bb_group.png" height="15em"> `Head`, the correct key to use would be `"player.Head"`.<br>
+To target the <img src="./assets/png/file_bbmodel.png" height="15em"> `ribbon`, the correct key to use would be `"accessories.ribbon"`.<br>
+```json
+{
+  "name":"Katt",
+  "authors":["@KitCat962","KitCat#0962", "Katakana962"],
+  "version":"0.1.0-rc13",
+  "color":"fran",
+  "autoScripts":["script"],
+  "autoAnims":["player.idle","accessories.halo.spin"],
+  "ignoredTextures":["player.diamond_layer_1","player.diamond_layer_2"],
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT",
+      "parentType":"Body"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL",
+      "moveTo":"player.Head",
+      "visible":true
+    }
+  }
+}
+```
+Now for the keys that work inside these subobjects.
+
+### `"primaryRenderType"` : String
+Sets the RenderType to use for the Primary texture. The default primaryRenderType is `"TRANSLUCENT"`.
+```json
+{
+  "customizations":{
+    "player.Head":{
+
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL"
+    }
+  }
+}
+```
+
+### `"secondaryRenderType"` : String
+Sets the RenderType to use for the Secondary/Emissive/`_e` texture. The default secondaryRenderType is `"EMISSIVE"`.
+```json
+{
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL"
+    }
+  }
+}
+```
+
+### `"parentType"` : String
+Keywords in BlockBench set the ParentType of the ModelPart. This key overrides that, or sets one if there is no Keyword. The default ParentType is `"None"`
+```json
+{
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT",
+      "parentType":"Body"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL"
+    }
+  }
+}
+```
+
+### `"moveTo"` : String
+Forces the ModelPart reference given to be a child of this ModelPart. This is useful if you like to organize your avatar into seperate bbmodels. You can use this to stitch them together.
+```json
+{
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT",
+      "parentType":"Body"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL",
+      "moveTo":"player.Head"
+    }
+  }
+}
+```
+
+### `"visible"` : String
+Overrides the visibility defined in BlockBench. Useful to be able to hide ModelParts in BlockBench to edit the model more easily, without it affecting the final result of the Avatar.
+```json
+{
+  "customizations":{
+    "player.Head":{
+      "secondaryRenderType":"GLINT",
+      "parentType":"Body"
+    },
+    "accessories.ribbon":{
+      "primaryRenderType":"END_PORTAL",
+      "moveTo":"player.Head",
+      "visible":true
+    }
+  }
+}
+```
