@@ -124,7 +124,7 @@ Consider the following avatar:<br>
 If we want the animation `"idle"` in the bbmodel <img src="./assets/png/file_bbmodel.png" height="15em"> `player.bbmodel`, we would include the string `"player.idle"` in the `"autoAnims"` array.<br>
 Folder seperation is done with a period (`.`) instead of slash (`/`).<br>
 If we want the animation `"spin"` in the model <img src="./assets/png/file_bbmodel.png" height="15em"> `halo.bbmodel`, we would include the string `"accessories.halo.spin"` in the `"autoAnims"` array.<br>
-This is not table indexing like how you would [index the `animations` table](./Animation%20Indexing.md) to get an Animation. It is just string concatenation.<br>
+This is not table indexing like how you would [index the `animations` table](Animation%20Indexing) to get an Animation. It is just string concatenation.<br>
 `autoAnims` has a very niche use case as 99% of the time you have animations that you only want playing sometimes or want to play on a trigger. The only real use case is for a constantly playing looping animation that you don't want to waste ~8 instructions on play at the beginning of a script, or perhaps you have an avatar that does not have any script files and you want to keep it that way.
 ```json
 {
@@ -139,7 +139,7 @@ This is not table indexing like how you would [index the `animations` table](./A
 
 ## `"ignoredTextures"` : String[]
 This key defines which textures should be ignored when loading the avatar. This is useful for when you have a cube that gets its texture set via code, but since all cubes must have a blockbench texture for Figura to even load the cube, you will either have to waste space with a dummy texture or use another texture in the model, which probably won't look good on the cube. This key allows you to have that dummy texture in blockbench without having to waste precious bytes on having that texture loaded with the avatar.<br>
-Referencing a texture is exactly the same format as getting a Texture object with the `textures` global. Check out the page documenting [how to get a Texture reference](./Textures.md)<br>
+Referencing a texture is exactly the same format as getting a Texture object with the `textures` global. Check out the page documenting [how to get a Texture reference](Textures)<br>
 Consider this avatar:<br>
 \- <img src="./assets/png/file_folder.png" height="15em"> `KattExampleAvatar`<br>
 \-- <img src="./assets/png/file_folder.png" height="15em"> `accessories`<br>

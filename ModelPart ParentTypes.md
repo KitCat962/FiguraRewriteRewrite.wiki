@@ -7,7 +7,7 @@ For example, the ParentType `"Head"`:<br>
 When setting the ParentType via group names, ParentTypes are commonly referred to as Keywords or BlockBench Keywords.
 
 # Applying ParentTypes via Script
-To apply a ParentType through script, [index the ModelPart](./ModelPart%20Indexing.md) you want to set the ParentType of, then call the `setParentType` method on it, passing in a ParentType as a string as the parameter.<br>
+To apply a ParentType through script, [index the ModelPart](ModelPart%20Indexing) you want to set the ParentType of, then call the `setParentType` method on it, passing in a ParentType as a string as the parameter.<br>
 `models.Pet:setParentType("World")`<br>
 After an avatar is loaded, there is no difference between <img src="./assets/png/bb_group.png" height="15em"> groups, <img src="./assets/png/bb_cube.png" height="15em"> cubes, or <img src="./assets/png/file_bbmodel.png" height="15em"> bbmodels. Everything is a ModelPart, meaning everything can have a ParentType.
 

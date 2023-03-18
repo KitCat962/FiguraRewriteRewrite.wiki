@@ -4,7 +4,7 @@ A Figura Avatar consists of a named <img src="./assets/png/file_folder.png" heig
 \-- <img src="./assets/png/file_folder.png" height="15em"> `<AvatarName>`<br>
 \--- <img src="./assets/png/file_json.png" height="15em"> `avatar.json`<br>
 
-An <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file is just a [renamed text file](./File%20Extensions.md) which contains [Avatar Metadata](./Avatar%20Metadata.md) in the form of a json object, but it can be empty. It's presence tells Figura that this folder is an Avatar.
+An <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file is just a [renamed text file](File%20Extensions) which contains [Avatar Metadata](Avatar%20Metadata) in the form of a json object, but it can be empty. It's presence tells Figura that this folder is an Avatar.
 
 Figura also looks for an image named <img src="./assets/png/file_texture.png" height="15em"> `avatar.png`. This will be used as the avatar's icon which will appear next to it's name in the Wardrobe.
 

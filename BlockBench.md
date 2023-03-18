@@ -17,10 +17,10 @@ The `Texture Size` field aids with UV calculation. In rendering, UVs are a float
 
 # ModelParts
 ## ParentTypes
-If the name of a <img src="./assets/png/bb_group.png" height="15em"> group begins with a specific string, Figura will apply special effects to that group. Some examples include `"Head"`, `"RightArm"`, `"World"`. These are called [ParentTypes](./ModelPart%20ParentTypes.md).
+If the name of a <img src="./assets/png/bb_group.png" height="15em"> group begins with a specific string, Figura will apply special effects to that group. Some examples include `"Head"`, `"RightArm"`, `"World"`. These are called [ParentTypes](ModelPart%20ParentTypes).
 
 ## `Blank` Texture
-ModelParts that use the BlockBench inbuilt `Blank` texture will not be loaded by Figura at all. If you want a Model to not have a texture and assign the texture via script, use the [`ignoredTextures` metadata customization](./Avatar%20Metadata.md#). The `Transparent` texture that can only be applied to individual faces in Per-face UV behave the same way. Figura will not load those faces.
+ModelParts that use the BlockBench inbuilt `Blank` texture will not be loaded by Figura at all. If you want a Model to not have a texture and assign the texture via script, use the [`ignoredTextures` metadata customization](Avatar%20Metadata#). The `Transparent` texture that can only be applied to individual faces in Per-face UV behave the same way. Figura will not load those faces.
 
 ## Meshes
 <img src="./assets/png/bb_mesh.png" height="15em"> Meshes are allowed. Nothing special with Figura. This is just here for those that need to be explicitly told Meshes work.
@@ -32,13 +32,13 @@ In BlockBench, textures have 2 distinct states: Local and External.<br>
 To determine the state your texture is in, Right Click a texture->Properties. An External texture will have a file path, while a Local one will not.<br>
 <img src="./assets/png/blockbench_texture_local.png" width="300"><img src="./assets/png/blockbench_texture_external.png" width="300"><br>
 
-Whether a texture is Local or External will determine how Figura will load it which is important when [getting a Texture in script](./null.md).<br>
+Whether a texture is Local or External will determine how Figura will load it which is important when [getting a Texture in script](null).<br>
 
 The `Render Mode` field determines how the texture will be rendered. In BlockBench, this changes nothing visually.<br>
-**Figura ignores `Render Mode`.** The Primary Texture will always be `"TRANSLUCENT"` by default, and the [Secondary Texture](./null.md) will always be `"EMISSIVE"` by default.<br>
+**Figura ignores `Render Mode`.** The Primary Texture will always be `"TRANSLUCENT"` by default, and the [Secondary Texture](null) will always be `"EMISSIVE"` by default.<br>
 
 The `Render Sides` field determines if the cube should be rendered when looking at the back of a face.<br>
-**Figura ignores `Render Sides`.** To apply the same effect, use the `"TRANSLUCENT_CULL"` [RenderType](./null.md) in a script.<br>
+**Figura ignores `Render Sides`.** To apply the same effect, use the `"TRANSLUCENT_CULL"` [RenderType](null) in a script.<br>
 
 ## Texture Suffix
 In BlockBench, each cube (face) can only point to a single texture, which means that Figura needs to get creative when it wants to link multiple textures together for stuff like emissive textures.<br>
@@ -52,7 +52,7 @@ List of suffixes used by Figura:
 An example is the <img src="./assets/png/bb_group.png" height="15em"> `Head`, <img src="./assets/png/file_texture.png" height="15em"> `skin`, and <img src="./assets/png/file_texture.png" height="15em"> `skin_e`. When the <img src="./assets/png/bb_group.png" height="15em"> `Head` uses the texture <img src="./assets/png/file_texture.png" height="15em"> `skin`, when the Avatar is loaded, <img src="./assets/png/file_texture.png" height="15em"> `skin_e` is used as the Emissive Texture, ie the Secondary Texture.<br>
 <img src="./assets/png/blockbench_settexture.png" width="300"><br>
 
-For a texture to have the same name, they must both be either [Local or External](#localexternal-textures), and should they be external, they must be in the same folder. Otherwise, [they will not have the same name internally](./null.md).<br>
+For a texture to have the same name, they must both be either [Local or External](#localexternal-textures), and should they be external, they must be in the same folder. Otherwise, [they will not have the same name internally](null).<br>
 For textures with file extensions, the suffix goes before the extension. <img src="./assets/png/file_texture.png" height="15em"> `skin_e.png`<br>
 
 # Animations
@@ -69,7 +69,7 @@ Play Once stops the animation once the animation ends.<br>
 Hold On Last Frame keeps the animation values from the end of the animation. The animation is still technically playing.<br>
 Loop sets the animation's time to 0, or to the animation's end if the animation is playing backwards.
 
-`Override` determines if Mimic-type [ParentTypes](./ModelPart%20ParentTypes.md) will apply their transformations while this animation is playing. It only effects ModelParts that have a keyframe in this animation. Default `false`
+`Override` determines if Mimic-type [ParentTypes](ModelPart%20ParentTypes) will apply their transformations while this animation is playing. It only effects ModelParts that have a keyframe in this animation. Default `false`
 
 `Snapping` determines the snapping distance for keyframes. Holding ctrl while moving a keyframe ignores this. **Figura does not care about this value**.
 
