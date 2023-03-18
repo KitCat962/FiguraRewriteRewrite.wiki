@@ -1,7 +1,7 @@
 This page describes the process to access any ModelPart from the global ModelPart `models`
 
 # Getting a ModelPart
-A property of all ModelParts is that you can get a child ModelPart of a parent ModelPart by [indexing](Table%20Indexing) the parent with the child's name.<br>
+A property of all ModelParts is that you can get a child ModelPart of a parent ModelPart by [indexing](Tables) the parent with the child's name.<br>
 `models` itself is a ModelPart. All bbmodel files in the avatar act as child ModelParts to `models`.<br>
 Everything in the root of a Blockbench project is a child of the bbmodel ModelPart.<br>
 After that, parenting follows the parent structure as defined in the  Blockbench OUTLINER.<br>
