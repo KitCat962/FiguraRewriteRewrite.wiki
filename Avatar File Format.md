@@ -18,4 +18,6 @@ Additional files go either in the same folder as the <img src="./assets/png/file
 - All files with the extension <img src="./assets/png/file_bbmodel.png" height="15em"> `.bbmodel` will be treated as model files. The minimum BlockBench version supported is `4.0`.
 - All files with the extension <img src="./assets/png/file_ogg.png" height="15em"> `.ogg` will be treated as sound files. They must be in Vorbis codec.
 
+Stray <img src="./assets/png/file_texture.png" height="15em"> texture files in the avatar folder will not be loaded by Figura. For a texture to be loaded by Figura, it must be registered as a texture in a <img src="./assets/png/file_bbmodel.png" height="15em"> bbmodel file.
+
 <img src="./assets/png/file_folder.png" height="15em"> Subfolders that begin with a period (`.`) are ignored by Figura when loading an avatar. For example, `.vscode`. Files that are not loaded by Figura are not accessible at all, so don't bother trying to get around the 100kb limit with this.
