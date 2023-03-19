@@ -18,4 +18,4 @@ On the texture below, both pixels will render with the same color. The pixel on 
 <img src="./assets/png/demo_emissive_brightness.png" width="40"/>
 
 # Iris Emissives
-If you use Iris, regardless of the fact of if you are currently using custom shaders, the `"EMISSIVE"` RenderType is modified to use the alpha value when rendering the emissive texture. 
+If you use Iris, regardless of the fact of if you are currently using custom shaders, the `"EMISSIVE"` RenderType is modified to use the alpha value when rendering the emissive texture. How exactly is not known. Experimentation is required.
