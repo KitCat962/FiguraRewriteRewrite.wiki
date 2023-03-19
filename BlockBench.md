@@ -93,7 +93,7 @@ To remedy this, Figura allows writing lua expressions into keyframe fields.<br>
 Instruction Keyframes run lua code when the Animation reaches that keyframe. This can be used to play sounds, spawn particles, literally anything. Remember that Lua code is what goes in this spot, not Molang.<br>
 You can access Instruction Keyframes via the Magic Wand icon. An Effects timeline should appear along with the other ModelPart timelines.
 
-## Other Animation Features That Figura Does Not Care About
+## Animation Features That Figura Does Not Care About
 Below are features provided by BlockBench Animations that figura does not use when loading the bbmodel.<br>
 
 **Variable Placeholders**<br>
