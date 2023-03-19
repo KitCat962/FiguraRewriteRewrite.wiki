@@ -9,7 +9,7 @@ Figura only accepts <img src="./assets/png/file_bbmodel.png" height="15em"> bbmo
 The `File Name` and `Model Identifier` fields are unused by Figura.<br>
 `UV Mode` determines how BlockBench handles how UVs are positioned. Figura will handle both `Box UV` and `Per-face UV`. Its up to you which you want. UVs determine where a 2D texture is applied to a 3D model. Each face has it's own UV coordinates which determines where on the 2D texture it will get it's pixels from.<br>
 
-<img src="./assets/png/blockbench_uvmode_box.png" width="200">
+<img src="assets/png/blockbench_uvmode_box.png" width="200">
 
 `Box UV` forces each face of a cube to match how vanilla does UVs. If you have ever edited your own vanilla skin before, you will recognize the pattern. While this does simplify the texturing process, it limits what you can do. Also, all textures in the model must have the same size, as what is a pixel is determined by the project's global `Texture Size` instead of the size of the texture itself. Also, meshes cannot be used while using `Box UV`<br>
 <img src="./assets/png/blockbench_uvmode_perface.png" width="200">
