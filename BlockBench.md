@@ -45,11 +45,11 @@ In BlockBench, each cube (face) can only point to a single texture, which means 
 When Figura loads a texture, it looks for another texture with the same name but with a specific suffix. Then for all ModelParts in BlockBench that use the texture, Figura will link the suffixed texture to that ModelPart as well.
 
 List of suffixes used by Figura:
-* `_e`: This texture will be used as the Secondary Texture of the ModelPart. The Secondary RenderType of a ModelPart is by default `"EMISSIVE"`, but can be changed in script.
+* `_e`: This texture will be used as the Secondary Texture, also known as the [Emissive Texture](Emissive%20Textures), of the ModelPart. The Secondary RenderType of a ModelPart is by default `"EMISSIVE"`, but can be changed in script.
 * `_n`: This texture will be used as the [Normal Texture](https://en.wikipedia.org/wiki/Normal_mapping). **Do not confuse this with the Primary Texture**. "Normal" means something very specific in modeling. This suffix is used with Iris Shaders, and does nothing with vanilla rendering. ***This suffix currently does not function***.
 * `_s`: This texture will be used as the [Specular Texture](https://en.wikipedia.org/wiki/Specularity). This suffix is used with Iris Shaders, and does nothing with vanilla rendering. ***This suffix currently does not function***.
 
-An example is the <img src="./assets/png/bb_group.png" height="15em"> `Head`, <img src="./assets/png/file_texture.png" height="15em"> `skin`, and <img src="./assets/png/file_texture.png" height="15em"> `skin_e`. When the <img src="./assets/png/bb_group.png" height="15em"> `Head` uses the texture <img src="./assets/png/file_texture.png" height="15em"> `skin`, when the Avatar is loaded, <img src="./assets/png/file_texture.png" height="15em"> `skin_e` is used as the Emissive Texture, ie the Secondary Texture.<br>
+An example is the <img src="./assets/png/bb_group.png" height="15em"> `Head`, <img src="./assets/png/file_texture.png" height="15em"> `skin`, and <img src="./assets/png/file_texture.png" height="15em"> `skin_e`. When the <img src="./assets/png/bb_group.png" height="15em"> `Head` uses the texture <img src="./assets/png/file_texture.png" height="15em"> `skin`, when the Avatar is loaded, <img src="./assets/png/file_texture.png" height="15em"> `skin_e` is used as the Secondary Texture, ie the Emissive Texture.<br>
 <img src="./assets/png/blockbench_settexture.png" width="300"><br>
 
 For a texture to have the same name, they must both be either [Local or External](#localexternal-textures), and should they be external, they must be in the same folder. Otherwise, [they will not have the same name internally](null).<br>
