@@ -29,7 +29,7 @@ ModelParts that use the BlockBench inbuilt `Blank` texture will not be loaded by
 
 ## Local/External Textures
 In BlockBench, textures have 2 distinct states: Local and External.<br>
-To determine the state your texture is in, Right Click a texture->Properties. An External texture will have a file path, while a Local one will not.<br>
+To determine the state your texture is in, Right Click a texture->Properties. An External texture will have a file path, while a Local one will not.<br>There is one key factor for a texture to be External, and that is for the file itself to be inside the avatar's folder. If the filepath does not lead to a file inside the avatar's folder, Figura will load it as a Local file.<br>
 <img src="./assets/png/blockbench_texture_local.png" width="300"><img src="./assets/png/blockbench_texture_external.png" width="300"><br>
 
 Whether a texture is Local or External will determine how Figura will load it which is important when [getting a Texture in script](null).<br>
