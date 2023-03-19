@@ -37,12 +37,12 @@ Mimics the transformation offsets of the Vanilla `BODY`
 **Mimic**<br>
 * #### RIGHT_ARM
 Mimics the transformation offsets of the Vanilla `RIGHT_ARM`<br>
-This ParentType will appear in First Person under the same conditions as the Vanilla RightArm. If the vanilla `RIGHT_HELD_ITEM` is hidden, this ParentType will be visible, allowing for custom held items.<br>
+This ParentType will appear in First Person under the same conditions as the Vanilla RightArm.
 ## LeftArm
 **Mimic**<br>
 * #### LEFT_ARM
 Mimics the transformation offsets of the Vanilla `LEFT_ARM`<br>
-This ParentType will appear in First Person under the same conditions as the Vanilla LeftArm. If the vanilla `LEFT_HELD_ITEM` is hidden, this ParentType will be visible, allowing for custom held items.<br>ModelPart.
+This ParentType will appear in First Person under the same conditions as the Vanilla LeftArm.
 ## RightLeg
 **Mimic**<br>
 * #### RIGHT_LEG
