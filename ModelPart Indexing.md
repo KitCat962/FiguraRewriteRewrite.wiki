@@ -35,4 +35,3 @@ bbmodel files in subfolders are a special case. For them, the folder itself acts
 \-- <img src="./assets/png/file_bbmodel.png" height="15em"> `model.bbmodel`<br>
 \-- <img src="./assets/png/file_bbmodel.png" height="15em"> `bow.bbmodel`<br>
 The bbmodel <img src="./assets/png/file_bbmodel.png" height="15em"> `Pet.bbmodel` would be accessed by `models.subfolderA.Pet`.<br>
-As shown by the example, it is possible to have bbmodel files with the same name. This is not recommended, and there is zero benefit to doing so.
