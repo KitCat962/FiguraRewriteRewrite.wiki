@@ -21,7 +21,7 @@ As there is nothing special about indexing straight from `models` all the time (
 --sets a World parented part to match the player's position and body rotation
 local worldPart=models.model.World
 function events.RENDER(delta,context)
-  worldPart:setPos(player:getPos(delta))
+  worldPart:setPos(player:getPos(delta)*16)
   worldPart:setRot(0, -player:getBodyYaw() + 180, 0)
 end
 ```
