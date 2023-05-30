@@ -31,7 +31,7 @@ The value of this key will appear below the avatar's name in the wardrobe.
 ```json
 {
   "name":"Katt",
-  "description":"Example avatar.json",
+  "description":"Example avatar.json"
 }
 ```
 
