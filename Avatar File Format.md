@@ -1,5 +1,5 @@
 Avatars are stored in `<minecraftDirectory>/figura/avatars`. You can get to this folder quickly via the <img src="./assets/png/figura_folder.png" height="15em"> button in the Figura Menu.<br>
-A Figura Avatar consists of a named <img src="./assets/png/file_folder.png" height="15em"> folder containing an <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file. That is everything needed for an avatar to appear in Wardrobe. *Figura cannot read `.zip` files. Unzip them.*<br>
+A Figura Avatar consists of a named <img src="./assets/png/file_folder.png" height="15em"> folder or a <img src="./assets/png/file_zip.png" height="15em"> zip file containing an <img src="./assets/png/file_json.png" height="15em"> `avatar.json` file. That is everything needed for an avatar to appear in Wardrobe.<br>
 \- <img src="./assets/png/file_folder.png" height="15em"> `avatars`<br>
 \-- <img src="./assets/png/file_folder.png" height="15em"> `<AvatarName>`<br>
 \--- <img src="./assets/png/file_json.png" height="15em"> `avatar.json`<br>
@@ -20,4 +20,4 @@ Additional files go either in the same folder as the <img src="./assets/png/file
 
 Stray <img src="./assets/png/file_texture.png" height="15em"> texture files in the avatar folder will not be loaded by Figura. For a texture to be loaded by Figura, it must be registered as a texture in a <img src="./assets/png/file_bbmodel.png" height="15em"> bbmodel file.
 
-<img src="./assets/png/file_folder.png" height="15em"> Subfolders that begin with a period (`.`) are ignored by Figura when loading an avatar. For example, `.vscode`. Files that are not loaded by Figura are not accessible at all, so don't bother trying to get around the 100kb limit with this.
+*ALL* files that begin with a period (`.`) will be ignored when figura loads an avatar. Files that are not loaded by Figura are not accessible at all, so don't bother trying to get around the 100kb limit with this.
