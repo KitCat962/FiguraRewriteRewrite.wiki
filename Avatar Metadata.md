@@ -56,12 +56,12 @@ A place to define a [Semantic Versioning](https://semver.org/) version. You can 
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13"
+  "version":"0.1.0"
 }
 ```
 
 ## `"id"` : String
-A key that Figura looks for, but is not used as of 0.1.0-rc14. 
+A key that Figura looks for, but is not used as of 0.1.0. 
 
 ## `"color"` : String
 This key defines the color of the <img src="./assets/png/badge_mark.png" height="15em"> Figura mark on your nameplate. It must be a string in the format of a 3 character hex code, a 6 character hex code, or a named color defined by Figura itself. For example, `"3ab"`, `"FF00FF"`, and `"fran"` are all valid inputs. If this key does not exist, the color `"5AAAFF"` will be used.
@@ -70,13 +70,13 @@ This key defines the color of the <img src="./assets/png/badge_mark.png" height=
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
+  "version":"0.1.0",
   "color":"fran"
 }
 ```
 
 ## `"background"` : String
-A key that Figura looks for, but is not used as of 0.1.0-rc14. 
+A key that Figura looks for, but is not used as of 0.1.0. 
 
 ## `"autoScripts"` : String[]
 By default, every single <img src="./assets/png/file_lua.png" height="15em"> script file in the avatar will execute in an undefined order. The `require` function can be used to control when a script is first executed, but some may prefer to define the script order in the metadata. This key is an array of strings that define which scripts run and in which order. Scripts not defined here will not run by default on avatar init, but can still be ran via `require`. A script is specified via it's file name without the `.lua` extension. If a script is in a subfolder, that folder must also be defined, with the folder separator being a period (`.`).<br>
@@ -106,7 +106,7 @@ For our example metadata file, we will state that only <img src="./assets/png/fi
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
+  "version":"0.1.0",
   "color":"fran",
   "autoScripts":["script"]
 }
@@ -141,7 +141,7 @@ This is not table indexing like how you would [index the `animations` table](Ani
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
+  "version":"0.1.0",
   "color":"fran",
   "autoScripts":["script"],
   "autoAnims":["player.idle","accessories.halo.spin"]
@@ -173,7 +173,7 @@ Hypothetically, the armor of this avatar is being handled by <img src="./assets/
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
+  "version":"0.1.0",
   "color":"fran",
   "autoScripts":["script"],
   "autoAnims":["player.idle","accessories.halo.spin"],
@@ -291,13 +291,38 @@ Overrides the visibility defined in BlockBench. Useful to be able to hide ModelP
 }
 ```
 
+### `"remove"` : Boolean
+This customization will prevent the targeted ModelPart from loading at all.<br>
+```json
+{
+  "customizations":{
+    "accessories.exampleMesh":{
+      "smooth":true
+    }
+  }
+}
+```
+
+### `"smooth"` : Boolean
+This customization must be applied directly to a mesh object.<br>
+This will calculate the vertex normals so that the mesh appears smooth, reducing the visibility of individual triangles.
+```json
+{
+  "customizations":{
+    "accessories.exampleMesh":{
+      "smooth":true
+    }
+  }
+}
+```
+
 # Final Example `avatar.json`
 ```json
 {
   "name":"Katt",
   "description":"Example avatar.json",
   "authors":["@KitCat962","KitCat#0962", "Katakana962"],
-  "version":"0.1.0-rc13",
+  "version":"0.1.0",
   "color":"fran",
   "autoScripts":["script"],
   "autoAnims":["player.idle","accessories.halo.spin"],
