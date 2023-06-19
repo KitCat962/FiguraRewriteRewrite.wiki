@@ -19,119 +19,124 @@ Many ParentTypes share similar properties. You can roughly put them into 3 disti
 
 **Pivot**: Pivot ParentTypes move the location of specific Vanilla Parts to the pivot point of the ModelPart. If multiple of the same Pivot ParentType are in a bbmodel, multiple of them are rendered. These ParentTypes will only render their Vanilla Part if the part in the `vanilla_model` global is visible.
 
-**Special**: Special ParentTypes are ParentTypes that provide specific rendering functionality that is either difficult or impossible to recreate with script alone. 
+**Special**: Special ParentTypes are ParentTypes that provide unique rendering functionality that is either difficult or impossible to recreate with script alone. 
 ## None
 * #### NONE
 The default ParentType.<br>
 Using this ParentType as a Keyword has no purpose, as <img src="./assets/png/bb_group.png" height="15em"> groups with no Keyword will have this ParentType, but it can still be used in scripts.
 ## Head
-**Mimic**<br>
 * #### HEAD
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `HEAD`<br>
 If there is no ModelParts with the [Skull](#skull) ParentType, ModelParts with this ParentType will replace the Vanilla Skull.
 ## Body
-**Mimic**<br>
 * #### BODY
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `BODY`
 ## RightArm
-**Mimic**<br>
 * #### RIGHT_ARM
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `RIGHT_ARM`<br>
 This ParentType will appear in First Person under the same conditions as the Vanilla RightArm.
 ## LeftArm
-**Mimic**<br>
 * #### LEFT_ARM
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `LEFT_ARM`<br>
 This ParentType will appear in First Person under the same conditions as the Vanilla LeftArm.
 ## RightLeg
-**Mimic**<br>
 * #### RIGHT_LEG
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `RIGHT_LEG`
 ## LeftLeg
-**Mimic**<br>
 * #### LEFT_LEG
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `LEFT_LEG`
 ## RightElytra
-**Mimic**<br>
 * #### RIGHT_ELYTRA
 * #### RightElytron
 * #### RIGHT_ELYTRON
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `RIGHT_ELYTRA`<br>
 ModelParts with this ParentType are only visible while an Elytra is equipped.<br>
 ## LeftElytra
-**Mimic**<br>
 * #### LEFT_ELYTRA
 * #### LeftElytron
 * #### LEFT_ELYTRON
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `LEFT_ELYTRA`<br>
 ModelParts with this ParentType are only visible while an Elytra is equipped.<br>
 ## Cape
-**Mimic**<br>
 * #### CAPE
+**Mimic Type**<br>
 Mimics the transformation offsets of the Vanilla `CAPE`<br>
 This ParentType works even if you don't own a vanilla Cape.
 ## World
-**Special**<br>
 * #### WORLD
+**Special Type**<br>
 This ParentType will cause the ModelPart to be parented to the Minecraft World itself rather than your Player.<br>
 Position (0,0,0) will be at the world's origin. 1 block is 16 ModelPart units, so multiply the world coordinates by 16 before setting the position of a World ParentType ModelPart.<br>
 Rotation (0,0,0) will be facing South instead of what BlockBench defines as North.<br>
 ModelParts with this ParentType will be visible while in First Person.
 ## Hud
-**Special**<br>
 * #### HUD
 * #### HeadsUpDisplay
 * #### Gui
 * #### GUI
 * #### GraphicalUserInterface
 * #### JraficalUserInterface
+**Special Type**<br>
 This ParentType causes the ModelPart to render on the Hud instead of on your player. This only affects the owner's Hud, or players that spectate the owner of the avatar.<br>
 (0,0,0) is the top left of the screen. 1 ModelPart unit is 1 Minecraft Gui unit. -X moves the ModelPart Right on the screen, and -Y moves the ModelPart Down on the screen. The Z axis determines which ModelParts render on top of others, with -Z moving the ModelPart closer. You can even have ModelParts render on top of the vanilla GUI. 
 ## Camera
-**Special**
 * #### CAMERA
 * #### Billboard
 * #### BILLBOARD
+**Special Type**<br>
 This ParentType causes the ModelPart to *always* face the camera. It behaves like the vanilla nameplate or particles.
 ## Skull
-**Special**
 * #### SKULL
 * #### ☠️
+**Special Type**<br>
 This ParentType causes the ModelPart to replace the Vanilla Skull. 
 ## Portrait
-**Special**
 * #### PORTRAIT
-This ParentType is supposed to change the icon that appears in the TAB list, but it currently does not function.
+**Special Type**<br>
+This ParentType will change the player icon in the TAB LIST.<br>
+Blockbench 0, 0, 0 is the bottom center and the valid area extends 4 units horizontally on each since and 8 units up.<br>
 ## Arrow
-**Special**
 * #### ARROW
+**Special Type**<br>
 This ParentType replaces the model of arrows fired by you. The pivot point of the ModelPart that has this ParentType does not matter.<br>
 (0,0,0) in BlockBench is the point on the vanilla arrow's shaft that is just before the arrow head.
+## Item
+* #### ITEM
+**Special Type**<br>
+This ParentType designates a Custom Item Model that can be used in the RENDER_ITEM event.
 ## RightItemPivot
-**Pivot**
 * #### RIGHT_ITEM_PIVOT
+**Pivot Type**<br>
 This ParentType renders the right held item at the ModelPart's pivot point.
 ## LeftItemPivot
-**Pivot**
 * #### LEFT_ITEM_PIVOT
+**Pivot Type**<br>
 This ParentType renders the left held item at the ModelPart's pivot point.
 ## RightSpyglassPivot
-**Pivot**
 * #### RIGHT_SPYGLASS_PIVOT
+**Pivot Type**<br>
 This ParentType renders a spyglass at this ModelPart's pivot point when you are using a spyglass in the RightHand.
 ## LeftSpyglassPivot
-**Pivot**
 * #### LEFT_SPYGLASS_PIVOT
+**Pivot Type**<br>
 This ParentType renders a spyglass at this ModelPart's pivot point when you are using a spyglass in the LeftHand.
 ## HelmetItemPivot
-**Pivot**
 * #### HELMET_ITEM_PIVOT
+**Pivot Type**<br>
 This ParentType renders the item that is currently in the Helmet slot. This is for stull like pumpkins, banners, bones. It **will not** render the Vanilla Helmet in a different location.
 ## RightParrotPivot
-**Pivot**
 * #### RIGHT_PARROT_PIVOT
+**Pivot Type**<br>
 This ParentType renders the entity riding on your right shoulder at the ModelPart's pivot point. I say entity, but that entity will always be a parrot.
 ## LeftParrotPivot
-**Pivot**
 * #### LEFT_PARROT_PIVOT
+**Pivot Type**<br>
 This ParentType renders the entity riding on your left shoulder at the ModelPart's pivot point. I say entity, but that entity will always be a parrot.
