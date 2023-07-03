@@ -13,47 +13,24 @@ This creates a new page, but thats it. If you save and try to open the Action Wh
 action_wheel:setPage(mainPage)
 ```
 Tada. New blank page and Figura isnt screaming at us. Now for some actions.<br>
-You can call the `newAction` function on a Page object. This will create a new Action *and* add it to the Page. 
+You can call the `newAction` function on a Page object. This will create a new Action *and* add it to the Page.
 
-Now, we can either assign that new Action to a variable, *or* we can utilize function chaining. All Action functions return the Action itself. This allows the next function to chain off of the return result of the previous function, which will always be the Action itself.
-
- I'll provide examples of both.
+You technically do not need to store the Action in a variable. If you do, please give it a unique variable name. Using the same variable name for all actions can cause issues when doing more advanced stuff.
 ```lua
--- assignment
-local action1 = mainPage:newAction()
-
--- function chaining (dont worry it gets interesting after this part)
-mainPage:newAction()
+local action = mainPage:newAction()
 ```
 New Action, but it really doesn't look like much. Lets add a title, a display item, and perhaps change the color that appears when the Action is hovered over.
-```lua
--- assignment
-local action1 = mainPage:newAction()
-action1:title("My Action")
-action1:item("minecraft:stick")
-action1:hoverColor(1,0,1)
 
--- function chaining
-mainPage:newAction()
+One thing to remember is that all Action functions return itself. This allows for functions to be chained together, always modifying the same action
+```lua
+local action = mainPage:newAction()
     :title("My Action")
     :item("minecraft:stick")
     :hoverColor(1,0,1)
 ```
 Pretty, but functionally useless. Lets add a function to the `leftClick` field. When the Action is left clicked, the function stored in the Action's `leftClick` field gets invoked.
 ```lua
--- assignment
-local action1 = mainPage:newAction()
-action1:title("My Action")
-action1:item("minecraft:stick")
-action1:hoverColor(1,0,1)
--- lua syntax sugar for `action1.leftClick = function() print("Hello World!") end`
-function action1.leftClick()
-    print("Hello World!")
-end
-
-
--- function chaining
-mainPage:newAction()
+local action = mainPage:newAction()
     :title("My Action")
     :item("minecraft:stick")
     :hoverColor(1,0,1)
@@ -69,60 +46,35 @@ The issue is that the leftClick code will only execute on your computer.
 As described in [Pings](Pings), Figura is completely clientside. The Action Wheel is a feature added by Figura, meaning it will never be synced between clients via the Minecraft Server. So instead, we must use Pings that utilize Figura's Backend to sync data between clients.
 
 First step is to take the code that would be executed on leftClick, and turn it into a ping function. Then, instead of assigning an anonymous function to `leftClick`, we assign the ping function itself to `leftClick`
+
+***IMPORTANT: ALL PING FUNCTIONS MUST HAVE UNIQUE NAMES***<br>
+Also, please name your ping function so that it describes what it does. I *hate* seeing `pings.actionClicked` in the hellp channel in discord. Do something like `pings.playEmote1` or `pings.setArmorVisibility`.
 ```lua
--- assignment
-local action1 = mainPage:newAction()
-action1:title("My Action")
-action1:item("minecraft:stick")
-action1:hoverColor(1,0,1)
--- Change the code that would be executed on `leftClick` to a ping.
--- in this case, `action1.leftClick` was replaced by `pings.uniqueName`
+-- Create ping function that does the same thing the Action would have done.
+-- It must be defined above the Action.
 function pings.actionClicked()
     print("Hello World!")
 end
-action1.leftClick=pings.actionClicked
-
-
--- function chaining
--- Create ping function that does the same thing the Action would have done.
--- It must be defined above the Action.
-function pings.actionClicked2()
-    print("Hello World!")
-end
-mainPage:newAction()
+local action = mainPage:newAction()
     :title("My Action")
     :item("minecraft:stick")
     :hoverColor(1,0,1)
     -- Pass in the ping function itself into `onLeftClick`
-    :onLeftClick(pings.actionClicked2)
+    :onLeftClick(pings.actionClicked)
 ```
 And there you have it. An Action that correctly executes it's contents across all clients.
 
 While this will correctly sync the timing of the execution of the ping function with all clients, it needs a slight modification if you want to send arguments with the ping.
 ```lua
--- assignment
-local action1 = mainPage:newAction()
-action1:title("My Action")
-action1:item("minecraft:stick")
-action1:hoverColor(1,0,1)
 function pings.actionClicked(a)
     print("Hello World!", a)
 end
-function action1.leftClick() 
-    pings.actionClicked(math.random())
-end
-
-
--- function chaining
-function pings.actionClicked2(a)
-    print("Hello World!", a)
-end
-mainPage:newAction()
+local action = mainPage:newAction()
     :title("My Action")
     :item("minecraft:stick")
     :hoverColor(1,0,1)
     :onLeftClick(function()
-        pings.actionClicked2(math.random())
+        pings.actionClicked(math.random())
     end)
 ```
 What we are doing is wrapping the call to the ping function inside another function.
@@ -131,11 +83,6 @@ The code below is a common mistake beginners can fall into.<br>
 While the code might seem correct to those less code literate, it translates to "call the ping function, then assign the return result to the `leftClick` field".<br>
 A ping will never have a return value, meaning `leftClick` is being assigned the value `nil`, meaning nothing.
 ```lua
--- examples of incorrect code
--- assignment
-action1.leftClick = pings.actionClicked(math.random())
-
--- function chaining
 mainPage:newAction()
     :onLeftClick(pings.actionClicked2(math.random()))
 -- again to those not paying attention:
@@ -147,26 +94,14 @@ Here is the full copy paste for an example Action Wheel
 local mainPage = action_wheel:newPage()
 action_wheel:setPage(mainPage)
 
--- assignment
-local action1 = mainPage:newAction()
-action1:title("My Action")
-action1:item("minecraft:stick")
-action1:hoverColor(1,0,1)
 function pings.actionClicked()
     print("Hello World!")
 end
-action1.leftClick=pings.actionClicked
-
-
--- function chaining
-function pings.actionClicked2()
-    print("Hello World!")
-end
-mainPage:newAction()
+local action = mainPage:newAction()
     :title("My Action")
     :item("minecraft:stick")
     :hoverColor(1,0,1)
-    :onLeftClick(pings.actionClicked2)
+    :onLeftClick(pings.actionClicked)
 ```
 # Action Events
 Technically they are "callbacks" and not "events" as you can only assign a single function, but eh.
