@@ -17,7 +17,7 @@ These are all the poses the player can enter
 
 ## Non-Player Poses
 
-It's impossible for players to enter these poses, but other entities can
+It's impossible for players to enter these poses, but other living entities can
 
 `DYING`
 
