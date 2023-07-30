@@ -1,9 +1,11 @@
-List of poses an entity can have, as accessed by `:getPose()`
+List of poses a living entity can have, as accessed by `:getPose()`
+
+# All Living Entity Poses
+
+`STANDING`: All entities (including players) are STANDING when outside of any of the other poses
 
 # Player Poses
 These are all the poses the player can enter
-
-`STANDING`: Players are STANDING when outside of any of the other poses
 
 `FALL_FLYING`: While elytra gliding
 
