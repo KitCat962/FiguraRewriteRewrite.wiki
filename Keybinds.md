@@ -71,3 +71,11 @@ exampleKey.release = function() pings.examplePing(false) end
 function events.tick()
     log(keybindState)
 end
+```
+
+# Using A Vanilla Keybind
+If you want to detect a vanilla action like attacking or walking forwards but want it to be compatible in the case that someone bound forward to an arrow key you can directly get the vanilla keybind and use it. There's multiple ways to accomplish this but we'll use the same method as previous examples.
+```lua
+local exampleKey = keybinds:newKeybind("Keybind Name",keybinds:getVanillaKey("key.forward"))
+```
+This will now detect the forward key regardless of what it's bound to. `getVanillaKey()` is going to need a key id from a specific list of ids that all correspond to a vanilla keybind. They can be found in the keyIDs enum.
