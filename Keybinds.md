@@ -9,7 +9,7 @@ local exampleKey = keybinds:newKeybind("Keybind Name","key.keyboard.h")
 ```
 At this point, the keybind will show up in the avatar's keybind list- accessible via the Figura menu- with the name Keybind Name and assigned to the letter H. But pressing H won't do anything yet.
 
-More keybinds ids can be found in the [Keybinds:Enums](Keybinds:Enums)
+More keybinds ids can be found in the Keybinds: Enums page
 
 There are multiple ways to detect keybinds, but the most common is through `press` and `release` as they are easiest to ping. If you're not familiar with pings see [Pings](Pings).
 
