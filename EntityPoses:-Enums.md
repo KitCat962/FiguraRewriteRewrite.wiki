@@ -15,7 +15,7 @@ These are all the poses the player can enter
 
 `CROUCHING`: While crouching
 
-## Non-Player Poses
+# Non-Player Poses
 
 It's impossible for players to enter these poses, but other living entities can
 
