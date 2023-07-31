@@ -1,14 +1,20 @@
 I highly recommend reading the [Lua Reference](https://www.lua.org/manual/5.2/) and [Programming in Lua](https://www.lua.org/pil/contents.html) if you have the time. I provide a basic rundown of the most used functionality for Figura, but not everything gets covered.
 
+# How a computer reads code
+Code is basically just a list of instructions telling the computer step by step what to do.
+
+* It is read line by line
+* The instructions are executed right away
+
 # Comments
 When there are 2 minus signs `--`, everything after it is ignored by Lua.<br>
 These are called comments.<br>
 They have no effect on the code that is executed and can be safely removed.<br>
 Their primary purpose is to add raw text that can be used to aid in the understanding of code.<br>
 ```lua
--- Comments are not compiled and do not effect code
+-- Comments are not compiled and do not affect code
 local a = 2 -- Everything up to the next newline will be ignored.
--- Can also be used to hide code from the compiler without actually removing it.
+-- Can also be used to hide code from the compiler without actually removing it:
 -- local b = 4
 ```
 
@@ -30,14 +36,14 @@ Local variables are accessible below the line they were declared, but will not b
 ```lua
 local a
 ```
-Most of the time, you will want to instantly assign a value to that variable.
+Most of the time, you will want to instantly assign a value to that variable. In lua, if you use `=` it will store the value on the right inside the variable on the left.
 ```lua
-local a = 2
+local a = 2 -- the variable named "a" now stores the value 2
 ```
-After a variable has been declared, you can assign a new value to it using `=`
+After a variable has been declared, you can assign a new value to it by using `=` again. Note that the `local` keyword is only used when creating the variable for the first time.
 ```lua
 local a = 2
-a = 4
+a = 4 -- the variable "a" now stores 4
 ```
 Multiple variables can be declared and assigned on one line.<br>
 ```lua
@@ -55,7 +61,7 @@ local and -- invalid. `and` is a lua keyword.
 local local -- invalid. `local` is a lua keyword.
 local _ -- This name specifically is used to denote throwaway variables in loops.
 ```
-If you assign a value to a value to a variable that has not been declared using `local`, you will create a *global* variable. Global variables are accessible from the entire lua environment. This may seem like a good thing to the inexperienced, but because they are accessible literally anywhere it is common for users to make mistakes when they reuse global variables for other purposes.<br>
+If you assign a value to a value to a variable that has not been declared using `local`, you will create a *global* variable. Global variables are accessible from the entire lua environment. This may seem like a good thing to the inexperienced, but because they are accessible literally anywhere it is common for users to make mistakes when they reuse global variables for other purposes and accidentally overwrite it.<br>
 There is no good reason for using global variables, so always stick to `local`.
 ```lua
 -- c was not declared local beforehand,
@@ -68,6 +74,8 @@ local a = 2
 print(a) --> prints `2` to the chat
 a = a + a
 print(a) --> prints `4` to the chat
+a = a + a
+print(a) --> prints `8` to the chat
 ```
 When you try to use a variable that hasnt been assigned a value, the value `nil` will be returned.
 ```lua
@@ -77,13 +85,54 @@ print(d) --> nil
 
 print(c) --> 10 (global variable joke)
 ```
+
+# Functions
+
+A function contains code that can be executed by calling the function. This is useful if you want to use the same code multiple times and can make your code more structured.
+
+To define a function you use the `function` keyword, then the name of the function and `()`.<br>
+Any code after it will be considered inside this function, until you tell lua that the function is done here by using the `end` keyword. For better readability we indent the code inside the function using spaces or tabs.<br>
+The print statement will not execute until the function is called.
+
+```lua
+function hello()
+    print("Hello function!")
+end
+```
+
+Whenever you call a function by putting `()` after the function name, all the code inside the function will run line by line first, before continuing with the rest of your code.
+
+```lua
+print("Outside.")
+hello()
+print("Below hello.")
+```
+This will output the following:
+```
+Outside.
+Hello function!
+Below hello.
+```
+
+You can also give the function some values to work with by putting variable names inside the `()`. These variables are called parameters. The function can also return a new value itself that is accessible from where the function is called. If no `return` is specified, the function returns `nil` (see "Types" section below).<br>
+Here is an example of a function that calculates the sum of two numbers.
+
+```lua
+function sum(a,b)    -- parameters seperated by commas
+    local s = a + b  -- calculate the sum
+    return s         -- return the sum to be used by tha caller
+end
+
+local var1 = 2
+local var2 = 8
+local var3 = sum(var1, var2) -- call the function and pass two variables. note that these do not have to be called a and b
+print(var3) --> 10, as you might have noticed, `print` is also a function that takes a parameter
+```
+
 # Values
 Values represent some form of data.<br>
 There are many types of values for storing different types of data.
 
-## nil
-`nil` is commonly referred to as the absence of data.<br>
-It is what is returned when no data is present.
 ## boolean
 A boolean is a data type with 2 distinct values: `true` and `false`.
 
@@ -111,10 +160,10 @@ local c = 3.1459
 local d = math.pi
 ```
 ## string
-A string is an array of characters.<br>
+A string is a sequence of characters.<br>
 Mostly used for holding and manipulating text data.
 
-string functions are accessible through the `string` global variable. All string values also contain these functions within themselves.
+[String functions](https://www.lua.org/manual/5.2/manual.html#6.4) are accessible through the `string` global variable. All string values also contain these functions within themselves.
 
 Strings are defined by encasing text in double quotes (`"`) or single quotes (`'`).
 
@@ -123,14 +172,17 @@ If you need to have either a `"` or `'` in a string and you cannot wrap the stri
 
 Long Strings are defined by encasing text in 2 square brackets. Long strings capture every single character between the pairs of square brackets including raw newlines.
 ```lua
-local str = "Katt is awesome"
-str = name:sub(1,8)
-print(str .. "cute") --> "Katt is cute"
+local str = "Katt is"
+print(str .. " cute")                          --> Katt is cute
 
 local a = "This string has \"quotes\" in it."
-local b = "This will result in a syntax error
-aaaa"
+print(a)                                       --> This string has "quotes" in it.
+
+local b = "This will result in
+a syntax error"
+
 local c = "This \nwill \nnot"
+
 local d = [[neither 
 will 
 this]]
@@ -141,8 +193,11 @@ A lua table is a data structure that stores many values.
 Tables operate on key-value pairs. You give the table a key in the form of a value, and it returns a value.<br>
 Assigning works the same way. Give the table a key, and assign a value to the table at that key.
 ```lua
+-- Define an empty table
 local tbl = {}
+-- Store the value 23 in the table with the key 54
 tbl[54] = 23
+-- Store the value false in the table with the key "stringKey"
 tbl["stringKey"] = false
 
 -- variables can be inputted, using their value as the key.
@@ -158,10 +213,9 @@ print(tbl[67]) --> 23
 If your key is a string, you can use a different way of indexing that is easier to do. Do note that only strings that abide by identifier rules can be used this way. If the string is not a valid identifier, use `[]` indexing
 ```lua
 local data={}
-data.name="Fran"
-data.race="bunni"
-data.age=-1
-data.cute=true
+data.name="Chocolate"
+data.amount=100
+data.delicious=true
 ```
 Unlike other values which are passed around by value, tables are passed by reference.<br>
 What this means is that when you create a table and assign it to a variable, then assign it to a different variable, you do not have 2 tables. You have 2 variables pointing to the same table.
@@ -177,34 +231,34 @@ print(c) --> table82f1e9c2
 print(a == b) --> true
 print(a == c) --> false
 -- same table in memory.
-a.ree = 2
-print(b.ree) --> 2
+a.reeee = 2
+print(b.reeee) --> 2
 ```
+
+## nil
+`nil` is commonly referred to as the absence of data.<br>
+It is what is returned when no data is present.
 
 ## function
-A function is a value that stores executable code that can be called whenever, and return a value.
+Yes, functions are also a type of variable.
 
-This is the basic function syntax. The function value is being stored in the variable `a`. <br>
-The print statement will not execute until the function is called.
+An alternative way to name a function to what we learned before is by assigning a function to a variable.<br>
+
 ```lua
 local a = function()
     print("function was called")
 end
+```
 
--- () calls the function
-a() --> prints "function was called" to the chat.
-```
-function declaration has syntax sugar that can be used. It is functionally the same thing as assigning a function value to a variable.
+This is functionally the same thing as:
+
 ```lua
-local a = function()
+local function a()
     print("function was called")
 end
-local function b()
-    print("function was called")
-end
--- there is no functional difference between a and b
 ```
-like tables, functions are pass by reference, and equality is based on "is this the same function?". The actual contents of the function are not evaluated, so identical looking functions, while similar, are not equal.
+
+Like tables, functions are pass by reference, and equality is based on "is this the same function?". The actual contents of the function are not evaluated, so identical looking functions, while similar, are not equal.
 ```lua
 local a=print
 print(a == print) --> true
@@ -215,45 +269,24 @@ print(b == c) --> false
 
 c = b
 print(b == c) --> true
-```
-functions can have arguments, which are values passed into the function when the function is called.
-```lua
-local function greet(name)
-    if name:lower() == "fran" then
-        print("Greetings your Majesty")
-    else
-        print("Hello " .. name)
-    end
-end
 
-greet("Mario") --> "Hello Mario"
+print(b()) --> nil, because b does not return anything
 ```
-functions can return values using `return`. If no `return` is specified, the function returns `nil`.
-```lua
-local function sum(a, b)
-    return a+b
-end
 
-local a=sum(14, 4)
-print(print(print(a)))
---> 18
---> nil
---> nil
-```
-functions are just another value type, meaning they can be used as arguments to other functions.
+Since functions are just another value type, they can be used as arguments to other functions.
 ```lua
 local function do10(func)
-    for i=1,10 do
+    for i=1,10 do -- this just means "repeat 10 times" increasing the variable `i` every time
         func(i)
     end
 end
 
-do10(print)
+do10(print) --> 1,2,3,4,5,6,7,8,9,10
 do10(function(v)
     print(v*2)
-end)
+end) --> 2,4,6,8,10,12,14,16,18,20
 ```
-functions have access to all variable defined above where the function gets defined. Variables below where the function is defined is considered "out of scope" of the function.<br>
+Functions have access to all variables defined above where the function gets defined. Variables below where the function is defined is considered "out of scope" of the function.<br>
 If a variable is used that is not defined above the function, the global variable with that identifier will be used
 ```lua
 local a = 10
@@ -261,7 +294,7 @@ local b = "string lol"
 local function d()
     print(a)
     print(b)
-    print(c) -- There is no `c` variable defined above here, so the global `c` will be used.
+    print(c) -- there is no `c` variable defined above here, so the global `c` will be used.
 end
 local c = 20
 d()
@@ -359,6 +392,9 @@ e("a") --> 4, "a"
 All values have an implicit truthiness when used in the context of a boolean.
 
 It's simple to remember: `nil` and `false` are both considered `falsely`, and literally every other value is considered `truthy`.
+
+Truthiness is used in control statements, see the section about it below.
+
 # Operators
 Operators, similar functions, take 1 or 2 values and outputs a result.<br>
 They commonly take the form `leftSide operator rightSide`.<br>
@@ -422,25 +458,31 @@ This operator operates on truthiness.<br>
 If the leftSide is considered truthy, it returns the rightSide. Otherwise, it returns the leftSide.<br>
 This ends up with the return value being truthy only if both leftSide *and* rightSide are truthy.<br>
 The following table puts this visually. L is leftSide, R is rightSide. F and T represent if the value is falsy or truthy, and the column under O represents which value actually gets returned by `and` as well as the truthiness of it.
+
 | L | R | O    |
 |---|---|:----:|
 | F | F | L(F) |
 | F | T | L(F) |
 | T | F | R(F) |
 | T | T | R(T) |
+
 The reason this is so complex is because it doesn't just work on booleans. It works on all value types.
+
 ## Logical Or (or)
 This operator operates on truthiness.<br>
 If the leftSide is considered truthy, it returns the leftSide. Otherwise, it returns the rightSide.<br>
 This ends up with the return value being truthy either the leftSide *or* rightSide are truthy.<br>
 The following table puts this visually. L is leftSide, R is rightSide. F and T represent if the value is falsy or truthy, and the column under O represents which value actually gets returned by `or` as well as the truthiness of it.
+
 | L | R | O    |
 |---|---|:----:|
 | F | F | R(F) |
 | F | T | R(T) |
 | T | F | L(T) |
 | T | T | L(T) |
+
 The reason this is so complex is because it doesn't just work on booleans. It works on all value types.
+
 ## Logical Not (not)
 Only operates on the rightSide.<br>
 This operator evaluates the truthiness of the value, then returns the boolean representation of the opposite.<br>
@@ -512,6 +554,21 @@ if vehicle then
     print("Riding: ", vehicle:getName())
 else
     print("No Mount")
+end
+```
+
+## loops
+
+```lua
+for i=1,10 do
+    print(i)
+end
+--> 1,2,3,4,5,6,7,8,9,10
+
+local x = 1
+while x < 10 do
+    x = x + 1
+    print(x)
 end
 ```
 
