@@ -11,16 +11,16 @@ That's it, have fun.
 
 # Things To Note:
 1. The brightness of the glow is dictated by the hue, so white glows the brightest, and black doesn't glow at all
-2. The final color of the glow is additive, meaning the color beneath the glow and the color above it will add their values together, this usually won't be noticeable unless you're using Iris/Sodium/shaders
+2. The final color of the glow is additive, meaning the color beneath the glow and the color above it will add their values together, this usually won't be noticeable unless you're using Iris/Sodium/shaders.
 
 # Emissive Render Types
 There are three emissive render types: EMISSIVE, EMISSIVE_SOLID, and EYES. All of these **require** the original _e texture and will make the same pixels glow that are in the _e texture.
 
 ## EMISSIVE
-This is the default render type of the _e texture
+This is the default render type of the _e texture.
 
 ## EMISSIVE_SOLID
-Like EMISSIVE, but it doesn't allow transparency, transparent pixels will render as black
+Like EMISSIVE, but it doesn't allow transparency, transparent pixels will render as black.
 
 ## EYES
 The render type as Enderman and Spider eyes. This will not make the glowing pixels visible while you are under the invisibility effect.
