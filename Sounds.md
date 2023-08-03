@@ -1,5 +1,7 @@
 Using Figura you can play custom sounds and sounds from Minecraft itself.
 
+This article assumes you know to avoid calling the player in init.
+
 # Playing A Sound
 The most common way to play a sound is through the `playSound` function in the sound API.
 ```lua
