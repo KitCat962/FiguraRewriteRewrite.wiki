@@ -96,3 +96,7 @@ Sets the scale of the particle, identical to setScale
 
 ## getSize
 Gets the size of the particle
+
+# Community Resources
+## Confetti by Manuel
+Spawns custom particles that you make in Blockbench. [Find here in the Discord.](https://discord.com/channels/1129805506354085959/1132326640718970990)
