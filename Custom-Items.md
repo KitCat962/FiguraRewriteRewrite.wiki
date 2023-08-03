@@ -3,7 +3,7 @@ Using Figura you can make custom items that are visible in first and third perso
 You'll need to use the Item [keyword](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-ParentTypes) and the item_render event combined.
 
 # Item Keyword
-If you give a Blockbench group the Item keyword (by starting the group name with `Item`) it will be primed and ready to be used as an item. Without the event the Item group will vanish.
+If you give a Blockbench group the Item keyword (by starting the group name with `Item`) it will be primed and ready to be used as an item. Without the event the Item group will vanish- and so will every item you hold.
 
 # Item Render Event
 The item_render event runs once a frame for every item you're holding (so, a max of two) and do their own things in their version of the event.
