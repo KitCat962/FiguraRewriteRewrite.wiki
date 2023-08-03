@@ -1,4 +1,7 @@
 Using the particle API you can spawn particles from Minecraft. These work similarly to the `/particle` command in-game. For particles with special properties like dust, they are placed in the name.
+
+Most of the article assumes you know to avoid calling the player in init.
+
 # Spawning Particles
 ```lua
 particles:newParticle(particleID,position,velocity)
@@ -32,6 +35,7 @@ function events.entity_init()
     boom:spawn():setPos(player:getPos())
 end
 ```
+It's in an entity_init event to protect from an entity init error
 
 ## spawn
 Spawns the particle with its current properties (set with the other functions)
