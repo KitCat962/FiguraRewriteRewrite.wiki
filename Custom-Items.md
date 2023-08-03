@@ -17,7 +17,7 @@ end
 This will replace every single item you're holding with your custom item
 
 # Replacing Specific Items
-You can use the event's arguments to get different information from the item you're holding, and they are: the itemstack, rendering mode, position, rotation, scale, and if its in the left hand. 
+You can use the event's arguments to get different information from the item you're holding, and they are: the itemstack, rendering mode, position, rotation, scale, and if its in the left hand. [Possible item rendering modes.](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ItemDisplayModes:-Enums)
 ```lua
 function events.item_render(item,mode,pos,rot,scale,left)
     
