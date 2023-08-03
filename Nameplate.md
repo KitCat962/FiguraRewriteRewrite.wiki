@@ -1,4 +1,4 @@
-The nameplate is split into four parts that you can change, all with different values you can change. These parts are
+The nameplate is split into four parts, all with different values you can change. These parts are
 
 `CHAT` - This is your nameplate that shows up tied to your messages in the game chat.
 
@@ -12,13 +12,14 @@ ALL has a single function, `setText`
 ```lua
 nameplate.ALL:setText("Me")
 ```
-`nameplate.ALL:getText()` only gets the nameplate changes made by `setText`, so if you haven't previously set the text, it will return nil. This is true for all permutations of `getText`
+
 # Chat
 CHAT only has two functions: `getText` and `setText`
 ```lua
 nameplate.CHAT:setText("Me")
 nameplate.CHAT:getText()
 ```
+`nameplate.ALL:getText()` only gets the nameplate changes made by `setText`, so if you haven't previously set the text, it will return nil. This is true for all permutations of `getText`
 # List
 CHAT and LIST have the same functions
 ```lua
