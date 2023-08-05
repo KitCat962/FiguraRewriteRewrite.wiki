@@ -30,6 +30,6 @@ To be clear: To use these you still need to have the _e texture, this can simply
 
 If you want emissives to glow brightly on skulls or the paperdoll you can set the render type to "Eyes" like this
 ```lua
-models:setSecondaryRenderType("Eyes)
+models:setSecondaryRenderType("Eyes")
 ```
 Note: The glow on the paperdoll and the skull may look slightly different.
