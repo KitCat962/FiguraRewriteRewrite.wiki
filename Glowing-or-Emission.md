@@ -10,7 +10,7 @@ Note: This glow is purely cosmetic. Some rendering mods like Iris or Sodium can 
 That's it, have fun.
 
 # Things To Note:
-1. The brightness of the glow is dictated by the hue, so white glows the brightest, and black doesn't glow at all
+1. The brightness of the glow is dictated by the value (brightness) of the pixel, so white glows the brightest, and black doesn't glow at all
 2. The final color of the glow is additive, meaning the color beneath the glow and the color above it will add their values together, this usually won't be noticeable unless you're using Iris/Sodium/shaders.
 
 # Emissive Render Types
