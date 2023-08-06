@@ -35,5 +35,6 @@ Enums
 * [Player Model Parts](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/PlayerModelParts)
 * [Post Effects](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/PostEffects)
 * [Render Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderModes)
+* [Render Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderTypes)
 * [Texture Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/TextureTypes)
 * [Use Actions](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/UseActions)
