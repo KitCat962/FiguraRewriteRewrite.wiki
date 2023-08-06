@@ -28,7 +28,7 @@ Enums
 * [Entity Poses](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/EntityPoses)
 * [Item Display Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ItemDisplayModes)
 * [Keybinds](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds-List)
-* [KeyIDs](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/KeyIDs)
+* [Key IDs](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/KeyIDs)
 * [Parent Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-ParentTypes)
 * [Render Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderModes)
 * [Use Actions](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/UseActions)
