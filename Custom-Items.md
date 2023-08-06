@@ -57,4 +57,6 @@ or
 
 because you can have more than one of these keywords. Do **not** nest Item keywords inside another. And, do **not** have more than one custom item per instance of the Item keyword.
 
+You **could** put your Item group in another group but be careful, doing so makes it easier to cause unwanted behavior. For example, if you put it into RightArm or LeftArm it will be force unrendered, defeating the point of it.
+
 2. 0,0,0 in Blockbench is where the player will be holding the item in the world
