@@ -1,0 +1,34 @@
+[Home](https://github.com/KitCat962/FiguraRewriteRewrite/wiki)
+
+Start Here
+* [File Format](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Avatar-File-Format)
+* [Blockbench](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/BlockBench)
+* [Lua Basics](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Lua-Basics)
+
+
+Tutorials
+* [Action Wheel](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ActionWheel)
+* [Metadata](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Avatar-Metadata)
+* [Custom Items](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Custom-Items)
+* [Glowing Textures](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Emissive-Textures)
+* [Reading Documentation](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/How-To-Read-Documentation)
+* [Key Detection](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds)
+* [ModelPart Indexing](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-Indexing)
+* [Spawning Particles](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Particles)
+* [Pings](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Pings)
+* [Playing Sounds](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Sounds)
+* [Tables](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Tables)
+
+
+Globals
+* [Events](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Events)
+* [Nameplate](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Nameplate)
+
+Enums
+* [Entity Poses](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/EntityPoses)
+* [Item Display Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ItemDisplayModes)
+* [Keybinds](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds-List)
+* [KeyIDs](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/KeyIDs)
+* [Parent Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-ParentTypes)
+* [Render Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderModes)
+* [Use Actions](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/UseActions)
