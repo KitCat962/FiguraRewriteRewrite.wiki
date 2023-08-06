@@ -29,6 +29,7 @@ Enums
 * [Item Display Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ItemDisplayModes)
 * [Keybinds](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds-List)
 * [Key IDs](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/KeyIDs)
+* [Loop Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Loop-Modes)
 * [Parent Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-ParentTypes)
 * [Render Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderModes)
 * [Use Actions](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/UseActions)
