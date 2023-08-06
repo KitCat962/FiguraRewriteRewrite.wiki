@@ -2,6 +2,8 @@ Through Figura's keybind API you can have the script listen for key presses to m
 
 Keybinds are unsynced information, meaning that without a ping other players cannot know that you pressed a key at all. This guide will be using pings with all the example keybinds.
 
+**Note: Keybinds can be used while the player is unloaded (aka you are out of render distance), if the player API is called during this time your script will error.** You can protect yourself from these errors by adding this check: `if not player:isLoaded() then return end` as the first line of code run ***inside the ping.***
+
 # Example Keybind
 First things first, you need to initialize the keybind
 ```lua
