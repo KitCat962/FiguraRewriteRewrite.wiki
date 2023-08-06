@@ -32,5 +32,6 @@ Enums
 * [Loop Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Loop-Modes)
 * [Parent Types](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/ModelPart-ParentTypes)
 * [Play States](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/PlayStates)
+* [Player Model Parts](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/PlayerModelParts)
 * [Render Modes](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/RenderModes)
 * [Use Actions](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/UseActions)
