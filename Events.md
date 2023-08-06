@@ -90,23 +90,150 @@ end
 ```
 
 # Chat Send Message
+The CHAT_SEND_MESSAGE event is run every time you send a message in chat
+
+A string parameter is passed in, which contains the message that was sent
+
+The return value is chained to the next events of the same type, whereas NIL cancels the message from being sent and any other value will modify the sent message (if allowed in the settings)
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+```lua
+function events.chat_send_message(msg)
+    host:setActionbar("A message was sent")
+    return true
+    -- allows the message to be sent
+end
+```
 
 # Chat Receive Message
+The CHAT_RECEIVE_MESSAGE event is run every time a message is received in chat
+
+The first argument is the raw string of the received text
+
+The second argument is a JSON string representation of the received text
+
+If the first return value is not nil, the message will be replaced with that value
+
+If the first return value is false, it will suppress adding this message
+
+The second return value is, optionally, a RGB vector which will be used as background color for this message
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+```lua
+function events.chat_receive_message(raw,text)
+    host:setActionbar("A message was received")
+    -- logs are useful for visualizing when an event is running but doing it here is a bad idea
+end
+```
 
 # Skull Render
+Called on every one of your skull blocks placed in the world
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+It have 5 arguments, as listed below:
+
+(number) - the tick delta
+
+(blockstate) - the block, when rendered from a block
+
+(itemstack) - the item, when rendered from an item
+
+(entity) - the entity, when rendered from a entity
+
+(string) - the type of the rendering (LEFT_HAND, HEAD, BLOCK, ...)
+
+If the return value is true, the skull will not render
+
+```lua
+function events.skull_render(delta,block,item,entity,mode)
+   log("your player skull is being rendered")
+end
+```
 
 # Mouse Scroll
+The MOUSE_SCROLL event runs every time the mouse is scrolled
+
+Takes a parameter delta, which is the direction of the scroll
+
+If returned true, the event cancels its vanilla function
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+```lua
+function events.mouse_scroll(delta)
+    log("the mouse was scrolled!")
+end
+```
 
 # Mouse Move
+The MOUSE_MOVE event runs every time the mouse is moved around
+
+Takes two parameters, x and y, which is the difference from the mouse position based on the latest saved position
+
+If returned true, the event cancels its vanilla function
+
+Note that cancelling the vanilla function also cancels saving the last mouse position
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+```lua
+function events.mouse_move(x,y)
+    log("the mouse was moved!")
+end
+```
 
 # Mouse Press
+The MOUSE_PRESS event runs every time a mouse button is pressed
+
+Takes three number parameters, a "button", which is the number id of the button that was been pressed, the "action", which is the status of the press event (0 for release, 1 for press, 2 for hold), and the "modifier", which is a bitmask number detecting if you have any modifier keys being pressed (like shift or alt, for example)
+
+If returned true, the event cancels its vanilla function
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+The hold action is non-functional in mouse_press. Check the [keybind API](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds) for an alternative to mouse_press.
+
+```lua
+function events.mouse_press(key,action,modifier)
+    log("A mouse button was pressed!")
+end
+```
 
 # Key Press
 
+The key_press event runs every time a keyboard key is pressed
+Takes three number parameters, a "key", which is the number id of the key that was been pressed, the "action", which is the status of the press event (0 for release, 1 for press, 2 for hold), and the "modifier", which is a bitmask number detecting if you have any modifier keys being pressed (like shift or alt, for example)
+
+If returned true, the event cancels its vanilla function
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+Check the [keybind API](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds) for an alternative to key_press.
+
+```lua
+function events.key_press(key,action,modifier)
+    log("a key was pressed!")
+end
+```
+
 # Char Typed
+The char_typed event runs every time a character is inputted
+
+Takes three parameters, the resulting "string" after converting the code point, the "modifier", which is a bitmask number detecting if you have any modifier keys being pressed (like shift or alt, for example), and the "codepoint" of the inputted char
+
+Calling the player without a `player:isLoaded()` check will error here.
+
+```lua
+function events.char_typed(character,modifier,codepoint)
+    log("a character was typed!")
+end
+```
 
 # Use Item
-The USE_ITEM event is run every time the entity uses an item
+The use_item event is run every time the entity uses an item
 
 The item, action and amount of particles this item would produce is given as argument
 
@@ -182,3 +309,15 @@ end
 ```
 
 # Safely Calling Player
+The easiest way to blanket-protect an entire event (or any function like a ping) against the entity init error caused by calling the player API when it doesn't exist is to exit the function at the beginning of the event with this:
+
+`if not player:isLoaded() then return end`
+
+```lua
+function events.on_play_sound()
+    if not player:isLoaded() then return end
+    log("a sound was heard (and the player exists)")
+end
+```
+
+Otherwise you can use an if statement if you want to protect only a portion of the code.
