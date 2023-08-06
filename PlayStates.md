@@ -1,4 +1,4 @@
-The play state of a Blockbench animation.
+The play state of a Blockbench animation, detected with `getPlayState()`.
 
 `STOPPED`: The animation isn't playing
 
