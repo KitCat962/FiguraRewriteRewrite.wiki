@@ -23,6 +23,7 @@ Tutorials
 Globals
 * [Events](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Events)
 * [Nameplate](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Nameplate)
+* [Renderer](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Renderer)
 
 Enums
 * [Entity Poses](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/EntityPoses)
