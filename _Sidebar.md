@@ -21,6 +21,7 @@ Tutorials
 
 
 Globals
+* [Player](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Player)
 * [Events](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Events)
 * [Nameplate](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Nameplate)
 * [Renderer](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Renderer)
