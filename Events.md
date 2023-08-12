@@ -52,7 +52,7 @@ The third is the source matrix used to render the avatar. Because of a Minecraft
 
 ```lua
 function events.render(delta,context,matrix)
-    log("A frame has passed!")
+    log("The render context is... "..context)
 end
 ```
 
@@ -62,8 +62,8 @@ The render event runs once a frame after the avatar is rendered, after the avata
 It has the same parameters as render
 
 ```lua
-function events.post_render(delta,position,matrix)
-    log("A frame has passed!")
+function events.post_render(delta,context,matrix)
+    log("The render context is... "..context)
 end
 ```
 
@@ -100,7 +100,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.chat_send_message(msg)
-    host:setActionbar("A message was sent")
+    host:setActionbar(msg)
     return true
     -- allows the message to be sent
 end
@@ -123,7 +123,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.chat_receive_message(raw,text)
-    host:setActionbar("A message was received")
+    host:setActionbar(raw)
     -- logs are useful for visualizing when an event is running but doing it here is a bad idea
 end
 ```
@@ -149,7 +149,7 @@ If the return value is true, the skull will not render
 
 ```lua
 function events.skull_render(delta,block,item,entity,mode)
-   log("your player skull is being rendered")
+   log("The rendering mode of this skull is... "..mode)
 end
 ```
 
@@ -164,7 +164,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.mouse_scroll(delta)
-    log("the mouse was scrolled!")
+    log(delta)
 end
 ```
 
@@ -181,7 +181,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.mouse_move(x,y)
-    log("the mouse was moved!")
+    log(x,y)
 end
 ```
 
@@ -198,7 +198,7 @@ The hold action is non-functional in mouse_press. Check the [keybind API](https:
 
 ```lua
 function events.mouse_press(key,action,modifier)
-    log("A mouse button was pressed!")
+    log(key)
 end
 ```
 
@@ -215,7 +215,7 @@ Check the [keybind API](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/K
 
 ```lua
 function events.key_press(key,action,modifier)
-    log("a key was pressed!")
+    log(key)
 end
 ```
 
@@ -228,7 +228,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.char_typed(character,modifier,codepoint)
-    log("a character was typed!")
+    log(character.." was typed!")
 end
 ```
 
@@ -241,11 +241,11 @@ If returned true, the event cancels its vanilla function
 
 Calling the player without a `player:isLoaded()` check will error here.
 
-Note: This event is several ticks slower than its alternative function in the player API: `player:isUsingItem()`
+Note: This event is several ticks slower than its alternative function in the [player API](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Player#isusingitem): `player:isUsingItem()`
 
 ```lua
 function events.use_item(item,action,particles)
-   log("You are using an item!")
+   log(item)
 end
 ```
 
@@ -260,7 +260,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.arrow_render(delta,arrow)
-    log("An arrow is being rendered!")
+    log(arrow)
 end
 ```
 
@@ -277,7 +277,7 @@ See the [custom items page](https://github.com/KitCat962/FiguraRewriteRewrite/wi
 
 ```lua
 function events.item_render(item,mode,pos,rot,scale,left)
-    log("an item is being rendered!")
+    log(item)
 end
 ```
 
@@ -287,13 +287,13 @@ The on_play_sound event runs every time you hear a sound.
 
 Take as arguments, the sound ID, its world position, volume, pitch, if the sound should loop, the sound category, and the sound file path.
 
-The file path will always be nil when hearing custom sounds played by Figura avatars.
+The file path will always be nil when hearing sounds played by Figura avatars.
 
 Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.on_play_sound(id,pos,vol,pitch,loop,category,path)
-    log("I hear something")
+    log(id)
 end
 ```
 
@@ -304,7 +304,7 @@ Calling the player without a `player:isLoaded()` check will error here.
 
 ```lua
 function events.resource_reload()
-    log("resources reloaded")
+    log("Resources reloaded")
 end
 ```
 
@@ -314,9 +314,9 @@ The easiest way to blanket-protect an entire event (or any function like a ping)
 `if not player:isLoaded() then return end`
 
 ```lua
-function events.on_play_sound()
+function events.item_render()
     if not player:isLoaded() then return end
-    log("a sound was heard (and the player exists)")
+    log("An item is being held (and the player API has loaded)")
 end
 ```
 
