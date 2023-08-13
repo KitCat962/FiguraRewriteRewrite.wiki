@@ -48,7 +48,7 @@ Gets the number of slots in the screen the player is currently in
 If the player is not currently in a screen or the screen has no slots, returns nil
 
 ## getScreen
-Gets the class name of the screen the player is currently on. Class names are slightly obfuscated by Minecraft's code and will return a string ending in numbers that are the class' id. A list of class ids can b found in GS' VSCode docs, or you can use a log to get the name of the screen you're accessing.
+Gets the class name of the screen the player is currently on. Class names are slightly obfuscated by Minecraft's code and will return a string ending in numbers that are the class' id. A list of class ids can b found in [GS' VSCode docs](https://github.com/GrandpaScout/FiguraRewriteVSDocs), or you can use a log to get the name of the screen you're accessing.
 
 If the player is not currently in a screen, returns nil
 
