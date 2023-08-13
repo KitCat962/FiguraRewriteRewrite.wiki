@@ -26,6 +26,7 @@ Globals
 * [Host](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Host)
 * [Nameplate](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Nameplate)
 * [Renderer](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Renderer)
+* [World](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/World)
 
 Enums
 * [Entity Poses](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/EntityPoses)
