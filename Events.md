@@ -11,7 +11,7 @@ The entity_init event runs when the avatar's entity (usually the player) first s
 It runs once and has no arguments. Calling the player API is safe here, making it a player-oriented init method.
 ```lua
 function events.entity_init()
-    log("the player entity has loaded!")
+    log("the player api has loaded!")
 end
 ```
 
