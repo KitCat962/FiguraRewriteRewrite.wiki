@@ -35,7 +35,7 @@ Slot -1 uses the first available slot
 
 Only runs for creative mode
 
-# getScreenSlot(slot)
+## getScreenSlot(slot)
 Gets the item in a screen slot
 
 The slot is either their numerical id (0 indexed) or the slot string, as used in the /item command
@@ -47,7 +47,12 @@ Gets the number of slots in the screen the player is currently in
 
 If the player is not currently in a screen or the screen has no slots, returns nil
 
-# getStatusEffects
+## getScreen
+Gets the class name of the screen the player is currently on. Class names are slightly obfuscated by Minecraft's code and will return a string ending in numbers that are the class' id. A list of class ids can b found in GS' VSCode docs, or you can use a log to get the name of the screen you're accessing.
+
+If the player is not currently in a screen, returns nil
+
+## getStatusEffects
 Returns a table of all of the player's status effects
 
 The table contains sub-tables, each of which contains the name, amplifier, duration, and particle visibility of each status effect. To access a sub table index the effect table with the sub-table's name. Re the example below: `effect.name`
@@ -66,12 +71,12 @@ If less than 1, every attack will result result in a weak attack
 ## getReachDistance
 Returns the current reach distance of the player
 
-# getPickBlock
+## getPickBlock
 Returns the current targeted block set by the client
 
 Returns a vararg of the block, the hit position and the block face the hit collided
 
-# getPickEntity
+## getPickEntity
 Returns the current targeted entity set by the client
 
 # Chat
@@ -150,11 +155,6 @@ Toggles locking of your cursor, letting you move it freely on the screen instead
 Checks if the cursor is currently unlocked
 
 Only responds to your own changes in script, not anything done by Minecraft
-
-## getScreen
-Gets the class name of the screen the player is currently on. Class names are slightly obfuscated by Minecraft's code and will return a string ending in numbers that are the class' id.
-
-If the player is not currently in a screen, returns nil
 
 ## screenshot
 Takes a screenshot from the current screen and returns a Texture of it
