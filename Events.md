@@ -6,7 +6,7 @@ If code is run outside of any event or function that is the `init` phase, and it
 
 # Entity Init
 
-The entity_init event runs when the avatar's entity (for now, the player and only the player) first starts existing.
+The entity_init event runs when the avatar's entity (usually the player) first starts existing.
 
 It runs once and has no arguments. Calling the player API is safe here, making it a player-oriented init method.
 ```lua
