@@ -76,6 +76,16 @@ Gets a list of all BlockStates in the specified area
 
 The maximum area size is 8 x 8 x 8
 
+## newItem(string,integer,integer)
+Parses and create a new ItemStack from the given string
+
+A count and damage can be given, to be applied on this itemstack
+
+## newBlock(string,vec3)
+Parses and create a new BlockState from the given string
+
+A world position can be optionally given for the blockstate functions that relies on its position
+
 ## avatarVars
 Returns a table containing variables stored from all loaded Avatars "avatar:store()" function
 The table will be indexed by the avatar's owner UUID
