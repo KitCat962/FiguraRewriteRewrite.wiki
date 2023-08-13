@@ -11,7 +11,7 @@ The entity_init event runs when the avatar's entity (usually the player) first s
 It runs once and has no arguments. Calling the player API is safe here, making it a player-oriented init method.
 ```lua
 function events.entity_init()
-    log("the player api has loaded!")
+    log("The player api has loaded!")
 end
 ```
 
@@ -84,7 +84,7 @@ The world_render event is run every frame after the world is rendered. Calling t
 Its only parameter is delta
 
 ```lua
-function events.world_render(delta)
+function events.post_world_render(delta)
     log("A frame has passed!")
 end
 ```
@@ -197,8 +197,8 @@ Calling the player without a `player:isLoaded()` check will error here.
 The hold action is non-functional in mouse_press. Check the [keybind API](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Keybinds) for an alternative to mouse_press.
 
 ```lua
-function events.mouse_press(key,action,modifier)
-    log(key)
+function events.mouse_press(button,action,modifier)
+    log(button)
 end
 ```
 
