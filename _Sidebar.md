@@ -1,5 +1,7 @@
 [Home](https://github.com/KitCat962/FiguraRewriteRewrite/wiki)
 
+THIS WIKI IS DEPRECATED. Please use the official wiki at https://wiki.figuramc.org/
+
 Start Here
 * [File Format](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/Avatar-File-Format)
 * [Blockbench](https://github.com/KitCat962/FiguraRewriteRewrite/wiki/BlockBench)
